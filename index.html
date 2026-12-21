@@ -59,6 +59,8 @@ html[data-theme=dark] .cta .p{background:linear-gradient(165deg,rgba(255,255,255
 html[data-theme=dark] .cta .p:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 20px 36px -14px rgba(0,0,0,.6);border-color:var(--amber)}
 .cta .s{color:var(--ink2);border:1px solid var(--line);background:rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .cta .s:hover{color:var(--ink);border-color:var(--ink3)}
+.dteaser{margin:16px 0 0}.dteaser a{font:500 13.5px var(--sans);color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--ink3);padding-bottom:1px;transition:color .3s,border-color .3s}
+.dteaser a:hover{color:var(--amber);border-color:var(--amber)}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 .osm{position:absolute;inset-inline-end:56px;bottom:120px;z-index:3;font-size:11px;color:var(--ink3);margin:0}.osm a{color:var(--ink3)}
 .hleg{position:absolute;inset-inline-end:56px;bottom:150px;z-index:3;background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--ink2);min-width:200px;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -26px rgba(0,0,0,.5)}
@@ -83,12 +85,45 @@ h2{font:500 32px/1.2 var(--serif);margin:0;letter-spacing:-.01em}html[lang=ar] h
 .toc p{margin:0;color:var(--ink2);font-size:15px}
 .toc em{font-style:normal;text-align:end;font:500 14px var(--sans);color:var(--ink)}
 .toc a:hover em{text-decoration:underline;text-underline-offset:4px}
-.cases{display:grid;grid-template-columns:6fr 6fr;gap:48px;margin-top:32px;align-items:start}
+.cases{display:grid;grid-template-columns:5fr 7fr;gap:48px;margin-top:32px;align-items:start}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:170px 1fr 90px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .row .n{font-size:14px}.row .n small{display:block;color:var(--ink3);font-size:12px}
 .row .t{height:8px;background:var(--rs);border-radius:4px;overflow:hidden}.row .t i{display:block;height:100%;border-radius:4px;background:var(--ink3);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
 .row.cur .t i{background:#2b6cb0}
+/* Digital twin: plan → CAD model → rendered/reference morph */
+.dtwin{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 24px 54px -34px rgba(0,0,0,.4)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 0;flex-wrap:wrap}
+.dkick{margin:0;font:500 13.5px var(--sans);color:var(--ink2)}
+.dtabs{display:flex;gap:6px}
+.dtabs button{border:1px solid var(--line);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink2);font:600 12px var(--sans);padding:7px 13px;border-radius:999px;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+.dtabs button:hover{border-color:var(--ink3)}
+.dtabs button.on{color:var(--ink);background:linear-gradient(165deg,rgba(255,255,255,.3),var(--glow) 140%),var(--glass);border-color:var(--amber)}
+.dstage{position:relative;height:300px;margin:16px 18px 6px;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.08),transparent 62%),var(--rs)}
+.dscene{position:absolute;inset:0;display:grid;place-items:center;perspective:1500px;transition:perspective .2s}
+.dgrid{position:relative;width:400px;height:300px;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.22,.8,.22,1)}
+.dgrid.plan{transform:rotateX(0) rotateZ(0)}
+.dgrid.model,.dgrid.twin{transform:rotateX(55deg) rotateZ(-30deg)}
+.blk{position:absolute;transform-style:preserve-3d;transition:opacity .6s ease .1s}
+.dgrid.plan .blk{transition:opacity .6s ease}
+.f{position:absolute;background:var(--bc);border:1px solid transparent;transition:background-color .5s,border-color .5s,opacity .5s}
+.f.top{inset:0}
+.f.front{left:0;right:0;bottom:0;transform-origin:top;transform:rotateX(-90deg);filter:brightness(.72)}
+.f.side{top:0;bottom:0;right:0;transform-origin:left;transform:rotateY(90deg);filter:brightness(.52)}
+.dgrid.plan .f.front,.dgrid.plan .f.side{opacity:0}
+.dgrid.model .f{background:rgba(255,255,255,.035);border-color:var(--bc);filter:none}
+.dgrid.model .f.top{background:rgba(255,255,255,.06)}
+.khor{position:absolute;background:var(--blue,#1b5fa8);opacity:.85;transform-origin:left center}
+.dgrid.plan .khor{opacity:.55}
+.dlabel{position:absolute;font:600 10px var(--sans);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s}
+.dgrid.plan .dlabel{opacity:.92;color:var(--ink);text-shadow:none}
+#dPhoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.2s ease,transform 1.6s ease}
+.dtwin[data-stage=twin] #dPhoto{opacity:1;transform:scale(1)}
+.dtwin[data-stage=twin] .dscene{opacity:0;transition:opacity 1.1s ease}
+.dcap{position:absolute;inset-inline:14px;bottom:10px;margin:0;font-size:11.5px;color:#fff;background:rgba(10,13,17,.55);backdrop-filter:blur(6px);padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .6s ease .3s}
+.dtwin[data-stage=twin] .dcap{opacity:1}
+.dnote{margin:10px 18px 18px;font-size:12.5px;color:var(--ink3)}
+@media (max-width:980px){.dstage{height:240px}.dgrid{width:300px;height:220px}}
 .row b{font:500 16px var(--mono);text-align:end;font-variant-numeric:tabular-nums}
 .cases figure{margin:0}.cases img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
 .cases figcaption{font-size:13px;color:var(--ink3);margin-top:8px}
@@ -116,14 +151,17 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font
 <div class="mtog" id="mtog"></div>
 <div class="copy"><p class="eyebrow"><span id="kick"></span></p>
 <h1 id="h1"></h1><p class="dek" id="dek"></p><p class="by" id="by"></p>
-<div class="cta"><a class="p" href="story/" id="bStory"></a><a class="s" href="web/" id="bMap"></a></div></div>
+<div class="cta"><a class="p" href="story/" id="bStory"></a><a class="s" href="web/" id="bMap"></a></div>
+<p class="dteaser"><a href="#dtwin" id="dTeaser"></a></p></div>
 <div class="hleg" id="hleg"></div>
 <p class="osm" id="osm"></p></section>
 <div class="wrap">
 <section class="figs" id="nums"></section>
 <section class="s"><h2 id="hExp"></h2><p class="sub" id="sExp"></p><div class="toc" id="cards"></div></section>
 <section class="s"><h2 id="hCase"></h2><p class="sub" id="sCase"></p><div class="cases"><div class="rows" id="bars"></div>
-<figure><a href="paper/" id="figA"><img src="paper/fig5_master_plan.jpg" alt="" id="figI" loading="lazy"></a><figcaption id="figC"></figcaption></figure></div></section>
+<div class="dtwin" id="dtwin"><div class="dhead"><p class="dkick" id="dKick"></p><div class="dtabs" id="dTabs"></div></div>
+<div class="dstage"><div class="dscene"><div class="dgrid plan" id="dGrid"></div></div><img id="dPhoto" alt=""><p class="dcap" id="dCap"></p></div>
+<p class="dnote" id="dNote"></p></div></div></section>
 <section class="s"><h2 id="hSdg"></h2><p class="sub" id="sSdg"></p><div class="sdg" id="sdg"></div></section>
 <section class="s"><h2 id="hMeth"></h2><p class="sub" id="sMeth"></p><div class="steps" id="steps"></div></section>
 <footer><div id="cite"></div><div id="lic"></div><div id="sig" class="sigrow"></div></footer>
@@ -142,6 +180,7 @@ q("#by").textContent=T("Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman 
   "محمد أ. الكامل، عبدالقادر حمزة إبراهيم حمزة، إيمان عيسى أحمد الحاج · التحليل المكاني متعدد المعايير، وعملية التحليل الهرمي، ومنصة Google Earth Engine");
 q("#bStory").textContent=T("Read the story","ابدأ العرض السردي");q("#bStory").href="story/"+L;
 q("#bMap").textContent=T("Explore the map","الخريطة التفاعلية");q("#bMap").href="web/"+L;
+q("#dTeaser").textContent=T("See the master plan as a digital twin ↓","شاهد المخطط العام كتوأم رقمي ↓");
 q("#hExp").textContent=T("Inside the study","محاور الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","عرض سردي موجَّه، وخريطة تفاعلية، وبيانات مفتوحة المصدر، والورقة البحثية. جميع القيم الواردة مستخرجة من نتائج التحليل.");
 q("#cards").innerHTML=[["story/","The story","العرض السردي","Seventeen steps from the milk crisis and the Nile to the AHP model, the selected core, its khors, its water and its master plan.","سبع عشرة مرحلة تتدرج من أزمة إمدادات الحليب ومنظومة النيل، إلى نموذج التحليل الهرمي، فالنواة المختارة وخيرانها ومواردها المائية ومخططها العام.","Read","اطّلع"],
  ["web/","The map","الخريطة","Switch layers, change the AHP weights and watch the suitability of every hexagon change; compare the thirteen candidate regions.","عرض الطبقات الموضوعية، وتعديل أوزان التحليل الهرمي ورصد تغيّر ملاءمة كل خلية سداسية آنيًا، والمقارنة بين المناطق المرشحة الثلاث عشرة.","Open","افتح الخريطة"],
@@ -150,7 +189,46 @@ q("#cards").innerHTML=[["story/","The story","العرض السردي","Seventee
  .map(([h,e,a,de,da,ge,ga])=>`<a href="${h+L}"><h3>${T(e,a)}</h3><p>${T(de,da)}</p><em>${T(ge,ga)}</em></a>`).join("");
 q("#hCase").textContent=T("Where the water goes","توزيع الطلب على المياه");
 q("#sCase").textContent=T("Daily water demand of the dairy city by use, in m³ per day. Fodder irrigation takes 95% of it.","الطلب اليومي على المياه في مدينة الألبان حسب الاستخدام (م³/يوم)، ويستأثر ري الأعلاف بنسبة 95% منه.");
-q("#figA").href="paper/"+L;q("#figC").textContent=T("Revised master plan: khor channels kept as 60 m drainage corridors, housing upwind in the north-west, farms and lagoons downwind.","المخطط العام المُنقَّح: الإبقاء على مجاري الخيران ممراتٍ للتصريف بعرض 60 م، والسكن في الشمال الغربي عكس اتجاه الرياح، والمزارع وأحواض المعالجة في اتجاه هبوبها.");
+q("#dKick").textContent=T("Digital twin · plan → CAD model → site","التوأم الرقمي · المخطط ← نموذج CAD ← الموقع");
+const SC=34,ZONES=[
+ ["housing",0,0,3.4,2.2,1.3,"#DDA63A","Workers' housing","مساكن العاملين"],
+ ["admin",0,2.35,1.6,1.1,1.0,"#8a95a0","Admin","الإدارة"],
+ ["logistics",1.7,2.35,1.7,1.1,.9,"#9aa6b1","Logistics","اللوجستيات"],
+ ["shelter",3.5,0,.55,3.45,.35,"#3f7d4e","Shelterbelt","الحزام الشجري"],
+ ["milk",4.2,0,2.1,1.75,1.9,"#8e7cc3","Milk plant","مصنع الألبان"],
+ ["vet",6.5,.25,.95,.95,1.0,"#26BDE2","Veterinary centre","العيادة البيطرية"],
+ ["feed",4.2,1.9,2.1,1.55,1.7,"#6f6453","Feed mill","مطحنة الأعلاف"],
+ ["water",6.6,1.8,1.15,1.15,1.15,"#1b5fa8","Water tower","خزان المياه"],
+ ["farm6",7.8,.2,2.3,1.55,.85,"#2e9d3a","Farm 6","المزرعة 6"],
+ ["farm5",7.8,1.9,2.3,1.55,.85,"#2e9d3a","Farm 5","المزرعة 5"],
+ ["manure",10.25,1.9,1.5,1.2,1.05,"#7d5a3c","Manure · biogas","المخلفات والبيوغاز"],
+ ["solar",0,3.6,3.5,2.6,.22,"#16212b","Solar PV","الطاقة الشمسية"],
+ ["farm2",3.7,3.75,2.1,1.55,.85,"#2e9d3a","Farm 2","المزرعة 2"],
+ ["farm4",5.95,3.75,2.1,1.55,.85,"#2e9d3a","Farm 4","المزرعة 4"],
+ ["farm1",3.7,5.45,2.1,1.55,.85,"#2e9d3a","Farm 1","المزرعة 1"],
+ ["farm3",5.95,5.45,2.1,1.55,.85,"#2e9d3a","Farm 3","المزرعة 3"],
+ ["lagoons",8.2,5.45,2.1,1.55,.3,"#4292c6","Wastewater lagoons","أحواض معالجة المياه"]];
+const dGrid=q("#dGrid");
+dGrid.innerHTML=ZONES.map(([id,x,y,w,d,h,c,e,a])=>{
+  const px=x*SC,py=y*SC,pw=w*SC,pd=d*SC,ph=h*SC*1.15;
+  return `<div class="blk" style="left:${px}px;top:${py}px;width:${pw}px;height:${pd}px">
+   <div class="f top" style="--bc:${c}"></div>
+   <div class="f front" style="--bc:${c};height:${ph}px;bottom:-${ph}px"></div>
+   <div class="f side" style="--bc:${c};width:${ph}px;right:-${ph}px"></div>
+   <div class="dlabel" style="left:2px;top:${pd/2-5}px;max-width:${pw-4}px;overflow:hidden;text-overflow:ellipsis">${T(e,a)}</div>
+  </div>`;
+}).join("")+`<div class="khor" style="left:${0*SC}px;top:${6.4*SC}px;width:${13*SC}px;height:5px;transform:rotate(-14deg)"></div>`;
+const TABS=[["plan","Plan","المخطط"],["model","CAD model","نموذج CAD"],["twin","Digital twin","التوأم الرقمي"]];
+let dstage="plan",dauto=null;
+q("#dTabs").innerHTML=TABS.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
+function setStage(v){dstage=v;q("#dtwin").dataset.stage=v;dGrid.className="dgrid "+v;
+  q("#dTabs").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+q("#dTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{setStage(b.dataset.v);dauto&&clearInterval(dauto);dauto=null});
+setStage("plan");
+dauto=setInterval(()=>{const i=TABS.findIndex(t=>t[0]===dstage);setStage(TABS[(i+1)%3][0])},3600);
+q("#dPhoto").src="assets/img/dtwin-reference.jpg";
+q("#dCap").textContent=T("Reference photo of a comparable dairy complex — illustrative only; the Khartoum core has not been built.","صورة مرجعية لمجمع ألبان مماثل — للتوضيح فقط؛ لم يُنفَّذ بعد بناء النواة في الخرطوم.");
+q("#dNote").textContent=T("Revised master plan: khor channels kept as 60 m drainage corridors, housing upwind in the north-west, farms and lagoons downwind.","المخطط العام المُنقَّح: الإبقاء على مجاري الخيران ممراتٍ للتصريف بعرض 60 م، والسكن في الشمال الغربي عكس اتجاه الرياح، والمزارع وأحواض المعالجة في اتجاه هبوبها.");
 q("#hSdg").textContent=T("Two goals, one site","هدفان وموقع واحد");q("#sSdg").textContent=T("The study is framed by the 2030 Agenda for Sustainable Development.","تندرج الدراسة ضمن إطار خطة التنمية المستدامة لعام 2030.");
 q("#sdg").innerHTML=[["#DDA63A","SDG 2 · Zero Hunger","الهدف 2 · القضاء التام على الجوع","Resilient milk production on flood-safe land within an hour of the main markets (targets 2.1, 2.3 and 2.4).","إنتاج ألبان مرن على أرض آمنة من الفيضانات، وعلى مسافة لا تتجاوز ساعة من الأسواق الرئيسية (الغايات 2.1 و2.3 و2.4)."],
  ["#26BDE2","SDG 6 · Clean Water and Sanitation","الهدف 6 · المياه النظيفة والنظافة الصحية","Water efficiency, wastewater treatment and reuse, and open natural drainage built into the plan (targets 6.3, 6.4, 6.5 and 6.6).","إدماج كفاءة استخدام المياه، ومعالجة مياه الصرف وإعادة استخدامها، والإبقاء على مسارات التصريف الطبيعية مفتوحةً في صلب المخطط (الغايات 6.3 و6.4 و6.5 و6.6)."]]
