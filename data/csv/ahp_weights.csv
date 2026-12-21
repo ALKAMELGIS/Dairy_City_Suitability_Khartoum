@@ -1,0 +1,12 @@
+code,criterion,key,group,weight
+C1,Proximity to Nile water,water,env,0.1996
+C2,Flood safety,flood,env,0.1996
+C3,Distance to urban markets,market,soc,0.1282
+C4,Road access,road,soc,0.1282
+C5,Heat stress,heat,env,0.08
+C6,Fodder land within 10 km,fodder,env,0.08
+C7,Slope,slope,phy,0.0497
+C8,Land-use conflict,landuse,phy,0.0497
+C9,Soil,soil,phy,0.0316
+C10,Power grid proximity,power,soc,0.0316
+C11,Labour within 20 km,labour,soc,0.0218

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siting a Dairy Production City · Khartoum State, Sudan</title>
+<meta name="description" content="GIS-based multi-criteria spatial suitability assessment for a dairy production city in Khartoum State, Sudan: AHP on Google Earth Engine data, flood and drainage screening, water demand and a master plan. A story, an interactive map, the data and the code.">
+<meta name="theme-color" content="#0b1116">
+<meta name="author" content="Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman Eisa Ahmed Elhaj">
+<meta property="og:title" content="Siting a Dairy Production City: a GIS-based multi-criteria spatial suitability assessment in Khartoum State, Sudan">
+<meta property="og:description" content="Only 12% of Khartoum State is highly suitable for a dairy city. The selected 5 × 4 km core in Um Badda lies 3.9 km from the White Nile, keeps its khors open and reaches all three cities within 55 min.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="assets/dbs.js?v=5"></script>
+<script>window.LANG=DB.lang()</script>
+<style>
+:root{--bg:#f4f6f8;--bgr:244,246,248;--card:#fff;--glass:rgba(255,255,255,.78);--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#dde3e8;--amber:#e08e0b;--btn:#f6a623;--hex0:#e6eaee;--hex1:#cfd5da;
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+html[data-theme=dark]{--bg:#0b1116;--bgr:11,17,22;--card:#121b22;--glass:rgba(18,27,34,.82);--ink:#eef2f4;--ink2:#a6b5bf;--ink3:#6f808b;--line:#22313b;--amber:#f6a623;--hex0:#141d24;--hex1:#243039}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Fraunces",serif;--sans:"IBM Plex Sans Arabic","Inter",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+.top{position:relative;height:100vh;min-height:720px;max-height:1000px;overflow:hidden}
+#mini{position:absolute;inset:0;width:100%;height:100%;display:block;direction:ltr}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
+html[dir=rtl] .veil{background:linear-gradient(270deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
+header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 56px;z-index:4}
+header .brand{font:700 15px var(--sans);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+html[lang=ar] header .brand{letter-spacing:0}
+header nav{display:flex;gap:26px;align-items:center;font:500 15px var(--sans)}
+header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
+header nav #langb{border:0;background:none;font:500 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
+.mtog{position:absolute;top:86px;inset-inline-end:56px;z-index:4;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:620px}
+.mtog button{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
+.mtog button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.copy{position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-52%);width:min(580px,45vw);z-index:3}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+h1{font:700 clamp(36px,4.2vw,58px)/1.04 var(--serif);letter-spacing:-.02em;margin:18px 0 0}
+h1 small{display:block;font:600 clamp(18px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.005em;color:var(--ink);margin-top:14px}
+html[lang=ar] h1{letter-spacing:0;line-height:1.3}
+h1 em{font-style:normal;background:linear-gradient(90deg,#f6a623,#ff4b3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dek{color:var(--ink2);font-size:18px;margin:22px 0 0;max-width:500px}.dek b{color:var(--ink)}
+.by{font-size:14px;color:var(--ink3);margin:14px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cta a{padding:15px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+.cta .p{background:var(--btn);color:#14110a}.cta .s{border:1px solid var(--line);background:var(--glass)}
+html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
+.osm{position:absolute;inset-inline-end:56px;bottom:120px;z-index:3;font-size:11px;color:var(--ink3);margin:0}.osm a{color:var(--ink3)}
+.hleg{position:absolute;inset-inline-end:56px;bottom:150px;z-index:3;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--ink2);min-width:200px}
+.hleg b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}.hleg div{display:flex;align-items:center;gap:8px;margin:2px 0}.hleg i{width:14px;height:10px;border-radius:2px;flex:none}
+.hleg .grad{height:9px;border-radius:5px;margin:4px 0 2px}.hleg .gl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
+:root{--acc:#c2410c;--ok:#3f7d4e;--mono:"IBM Plex Mono",ui-monospace,monospace;--rs:#ecebe7}
+html[data-theme=dark]{--acc:#ff6a4d;--ok:#7fb48a;--rs:#1a242c}
+.figs{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:8px}
+.figs div{padding:24px 24px 28px 0}
+.figs div+div{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+.figs b{display:block;font:500 44px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+.figs div:first-child b{font-size:72px;color:var(--acc)}
+.figs span{display:block;font-size:14px;color:var(--ink2);margin-top:12px;max-width:260px}
+.figs small{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--ink3);margin-top:8px}
+html[lang=ar] .figs small{font-family:var(--sans)}
+section.s{padding-top:96px}
+h2{font:500 32px/1.2 var(--serif);margin:0;letter-spacing:-.01em}html[lang=ar] h2{line-height:1.45;letter-spacing:0}
+.sub{color:var(--ink2);margin:8px 0 0;max-width:640px}
+.toc{margin-top:32px;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:220px 1fr 120px;gap:24px;align-items:baseline;padding:20px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .15s ease}
+.toc a:hover{background:var(--rs)}
+.toc h3{font:500 20px var(--serif);margin:0}
+.toc p{margin:0;color:var(--ink2);font-size:15px}
+.toc em{font-style:normal;text-align:end;font:500 14px var(--sans);color:var(--ink)}
+.toc a:hover em{text-decoration:underline;text-underline-offset:4px}
+.cases{display:grid;grid-template-columns:6fr 6fr;gap:48px;margin-top:32px;align-items:start}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr 90px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .n{font-size:14px}.row .n small{display:block;color:var(--ink3);font-size:12px}
+.row .t{height:8px;background:var(--rs);border-radius:4px;overflow:hidden}.row .t i{display:block;height:100%;border-radius:4px;background:var(--ink3);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.row.cur .t i{background:#2b6cb0}
+.row b{font:500 16px var(--mono);text-align:end;font-variant-numeric:tabular-nums}
+.cases figure{margin:0}.cases img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+.cases figcaption{font-size:13px;color:var(--ink3);margin-top:8px}
+.sdg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.sdg div{border-top:3px solid;padding-top:14px;color:var(--ink2);font-size:15px}
+.sdg b{display:block;font:500 20px var(--serif);color:var(--ink);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:32px}
+.steps div{border-top:1px solid var(--line);padding-top:16px;color:var(--ink2);font-size:15px}
+.steps b{display:block;font:500 17px var(--serif);color:var(--ink);margin-bottom:8px}
+sup{font-size:.65em;line-height:0}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--ink2);display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.sigrow{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}.figs{grid-template-columns:1fr 1fr}.figs div:nth-child(3){border-inline-start:0;padding-inline-start:0}.cases,.sdg{grid-template-columns:1fr}.toc a{grid-template-columns:1fr;gap:4px}.toc em{text-align:start}}
+@media (max-width:820px){.wrap{padding:0 16px}header{position:relative;padding:18px 16px}header nav{gap:14px;font-size:14px}header nav a.h{display:none}
+ .top{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}.copy{position:relative;inset:auto;transform:none;width:auto;padding:20px 16px 0}
+ #mini{position:relative;height:440px;order:3}.veil{display:none}.mtog{position:relative;inset:auto;margin:20px 16px 0;order:2;flex-wrap:wrap;justify-content:flex-start}.osm{position:relative;inset:auto;order:5;padding:0 16px}
+ .hleg{position:relative;inset:auto;order:4;margin:8px 16px 0}
+ h2{font-size:30px}section.s{padding-top:64px}.figs div:first-child b{font-size:56px}
+ .steps{grid-template-columns:1fr}.row{grid-template-columns:110px 1fr 70px}footer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="top" id="top"><svg id="mini" role="img" aria-label="Map of Khartoum State"></svg><div class="veil"></div>
+<header><a class="brand" href="./" id="brand"></a><nav><a class="h" href="story/" id="nStory"></a><a class="h" href="web/" id="nMap"></a><a class="h" href="data/" id="nData"></a><a class="h" href="paper/" id="nPaper"></a><button id="langb" type="button"></button></nav></header>
+<div class="mtog" id="mtog"></div>
+<div class="copy"><p class="eyebrow"><span id="kick"></span></p>
+<h1 id="h1"></h1><p class="dek" id="dek"></p><p class="by" id="by"></p>
+<div class="cta"><a class="p" href="story/" id="bStory"></a><a class="s" href="web/" id="bMap"></a></div></div>
+<div class="hleg" id="hleg"></div>
+<p class="osm" id="osm"></p></section>
+<div class="wrap">
+<section class="figs" id="nums"></section>
+<section class="s"><h2 id="hExp"></h2><p class="sub" id="sExp"></p><div class="toc" id="cards"></div></section>
+<section class="s"><h2 id="hCase"></h2><p class="sub" id="sCase"></p><div class="cases"><div class="rows" id="bars"></div>
+<figure><a href="paper/" id="figA"><img src="paper/fig5_master_plan.jpg" alt="" id="figI" loading="lazy"></a><figcaption id="figC"></figcaption></figure></div></section>
+<section class="s"><h2 id="hSdg"></h2><p class="sub" id="sSdg"></p><div class="sdg" id="sdg"></div></section>
+<section class="s"><h2 id="hMeth"></h2><p class="sub" id="sMeth"></p><div class="steps" id="steps"></div></section>
+<footer><div id="cite"></div><div id="lic"></div><div id="sig" class="sigrow"></div></footer>
+</div>
+<script>
+const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),L=AR?"?lang=ar":"";
+q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>DB.switchLang(LANG);
+q("#brand").textContent=T("Dairy City · Khartoum","مدينة الألبان · الخرطوم");
+[["#nStory","Story","العرض السردي","story/"],["#nMap","Map","الخريطة","web/"],["#nData","Data","البيانات","data/"],["#nPaper","Paper","الورقة البحثية","paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+L});
+q("#kick").textContent=T("Khartoum State · Sudan · SDG 2 and SDG 6","ولاية الخرطوم · السودان · الهدفان 2 و6 من أهداف التنمية المستدامة");
+q("#h1").innerHTML=T("Siting a <em>Dairy Production City:</em><small>A GIS-Based Multi-Criteria Spatial Suitability Assessment in Khartoum State, Sudan</small>",
+  "اختيار موقع <em>مدينة لإنتاج الألبان:</em><small>تقييم الملاءمة المكانية متعدد المعايير باستخدام نظم المعلومات الجغرافية في ولاية الخرطوم، السودان</small>");
+q("#dek").innerHTML=T("The war that began in April 2023 emptied Khartoum's dairy herd. Eleven criteria weighted by AHP, eight constraints led by flood risk, and a hydrological screen find where a <b>2,000 ha</b> dairy city can stand: on dry ground, <b>3.9 km</b> from the White Nile and within <b>55 min</b> of all three cities.",
+  "أفقدت الحربُ التي اندلعت في أبريل 2023 ولايةَ الخرطوم معظمَ قطيعها من الأبقار الحلوب. وتحدد هذه الدراسة، بالاعتماد على أحد عشر معيارًا رُجِّحت بعملية التحليل الهرمي (AHP) وثمانية قيود في مقدمتها خطر الفيضانات، إضافةً إلى فحص هيدرولوجي تفصيلي، الموقعَ الأنسب لإقامة مدينة ألبان بمساحة <b>2,000 هكتار</b>: على أرض آمنة من الغمر، وعلى بُعد <b>3.9 كم</b> من النيل الأبيض، وفي نطاق زمني لا يتجاوز <b>55 دقيقة</b> من المدن الثلاث.");
+q("#by").textContent=T("Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman Eisa Ahmed Elhaj · GIS-MCDA, AHP and Google Earth Engine",
+  "محمد أ. الكامل، عبدالقادر حمزة إبراهيم حمزة، إيمان عيسى أحمد الحاج · التحليل المكاني متعدد المعايير، وعملية التحليل الهرمي، ومنصة Google Earth Engine");
+q("#bStory").innerHTML=T("Read the story","ابدأ العرض السردي")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
+q("#bMap").textContent=T("Explore the map","الخريطة التفاعلية");q("#bMap").href="web/"+L;
+q("#hExp").textContent=T("Inside the study","محاور الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","عرض سردي موجَّه، وخريطة تفاعلية، وبيانات مفتوحة المصدر، والورقة البحثية. جميع القيم الواردة مستخرجة من نتائج التحليل.");
+q("#cards").innerHTML=[["story/","The story","العرض السردي","Seventeen steps from the milk crisis and the Nile to the AHP model, the selected core, its khors, its water and its master plan.","سبع عشرة مرحلة تتدرج من أزمة إمدادات الحليب ومنظومة النيل، إلى نموذج التحليل الهرمي، فالنواة المختارة وخيرانها ومواردها المائية ومخططها العام.","Read","اطّلع"],
+ ["web/","The map","الخريطة","Switch layers, change the AHP weights and watch the suitability of every hexagon change; compare the thirteen candidate regions.","عرض الطبقات الموضوعية، وتعديل أوزان التحليل الهرمي ورصد تغيّر ملاءمة كل خلية سداسية آنيًا، والمقارنة بين المناطق المرشحة الثلاث عشرة.","Open","افتح الخريطة"],
+ ["data/","Data and code","البيانات والشيفرة المصدرية","GIS layers, AHP workbook, rainfall and water tables, Earth Engine scripts, the Python engine and the ArcGIS Pro toolbox.","الطبقات الجغرافية، ومصنف التحليل الهرمي، وجداول الأمطار والمياه، وشيفرة Google Earth Engine، والمحرك البرمجي بلغة Python، وصندوق أدوات ArcGIS Pro.","Download","تنزيل"],
+ ["paper/","The paper","الورقة البحثية","Abstract, key maps, the hydrology and water summary, and how to cite the study.","الملخص، والخرائط الرئيسية، وملخص الهيدرولوجيا والمياه، وصيغة الاستشهاد المرجعي.","Read","اطّلع"]]
+ .map(([h,e,a,de,da,ge,ga])=>`<a href="${h+L}"><h3>${T(e,a)}</h3><p>${T(de,da)}</p><em>${T(ge,ga)}</em></a>`).join("");
+q("#hCase").textContent=T("Where the water goes","توزيع الطلب على المياه");
+q("#sCase").textContent=T("Daily water demand of the dairy city by use, in m³ per day. Fodder irrigation takes 95% of it.","الطلب اليومي على المياه في مدينة الألبان حسب الاستخدام (م³/يوم)، ويستأثر ري الأعلاف بنسبة 95% منه.");
+q("#figA").href="paper/"+L;q("#figC").textContent=T("Revised master plan: khor channels kept as 60 m drainage corridors, housing upwind in the north-west, farms and lagoons downwind.","المخطط العام المُنقَّح: الإبقاء على مجاري الخيران ممراتٍ للتصريف بعرض 60 م، والسكن في الشمال الغربي عكس اتجاه الرياح، والمزارع وأحواض المعالجة في اتجاه هبوبها.");
+q("#hSdg").textContent=T("Two goals, one site","هدفان وموقع واحد");q("#sSdg").textContent=T("The study is framed by the 2030 Agenda for Sustainable Development.","تندرج الدراسة ضمن إطار خطة التنمية المستدامة لعام 2030.");
+q("#sdg").innerHTML=[["#DDA63A","SDG 2 · Zero Hunger","الهدف 2 · القضاء التام على الجوع","Resilient milk production on flood-safe land within an hour of the main markets (targets 2.1, 2.3 and 2.4).","إنتاج ألبان مرن على أرض آمنة من الفيضانات، وعلى مسافة لا تتجاوز ساعة من الأسواق الرئيسية (الغايات 2.1 و2.3 و2.4)."],
+ ["#26BDE2","SDG 6 · Clean Water and Sanitation","الهدف 6 · المياه النظيفة والنظافة الصحية","Water efficiency, wastewater treatment and reuse, and open natural drainage built into the plan (targets 6.3, 6.4, 6.5 and 6.6).","إدماج كفاءة استخدام المياه، ومعالجة مياه الصرف وإعادة استخدامها، والإبقاء على مسارات التصريف الطبيعية مفتوحةً في صلب المخطط (الغايات 6.3 و6.4 و6.5 و6.6)."]]
+ .map(([c,e,a,de,da])=>`<div style="border-color:${c}"><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
+q("#hMeth").textContent=T("How it was done","المنهجية");q("#sMeth").textContent=T("Open data on a 250-m grid, an AHP model, a flood rule and a hydrological check of the chosen land.","بيانات مفتوحة المصدر على شبكة بدقة 250 م، ونموذج للتحليل الهرمي، وقاعدة لاستبعاد الأراضي المعرّضة للفيضانات، وفحص هيدرولوجي للأرض المختارة.");
+q("#steps").innerHTML=[["Data","البيانات","NASADEM, MERIT Hydro, JRC surface water, CHIRPS, CGLS land cover, GHSL, MODIS LST, WorldPop, ERA5-Land and GRIP roads, all in Google Earth Engine.","NASADEM، وMERIT Hydro، والمياه السطحية من JRC، وأمطار CHIRPS، والغطاء الأرضي CGLS، وGHSL، ودرجة حرارة سطح الأرض MODIS، وWorldPop، وERA5-Land، وطرق GRIP، وجميعها مُعالَجة في Google Earth Engine."],
+ ["AHP","التحليل الهرمي","Eleven criteria scored 1–5 and weighted by the Analytic Hierarchy Process (CR = 0.013); water and flood safety weigh most.","أحد عشر معيارًا قُيِّمت على مقياس من 1 إلى 5 ورُجِّحت بعملية التحليل الهرمي (نسبة الاتساق CR = 0.013)، ويحظى القرب من المياه والأمان من الفيضانات بالوزن الأعلى."],
+ ["Constraints and sites","القيود والمواقع","Eight constraints, led by a flood rule combining height above the Nile and HAND, then thirteen candidate regions and the best 5 × 4 km core.","ثمانية قيود، أبرزها قاعدة الفيضانات التي تجمع بين الارتفاع فوق منسوب النيل والارتفاع فوق أقرب مجرى تصريف (HAND)، ثم ثلاث عشرة منطقة مرشحة واختيار أفضل نواة بأبعاد 5 × 4 كم."],
+ ["Hydrology and plan","الهيدرولوجيا والتخطيط","MERIT Hydro channels, CHIRPS design storms and water demand shape a wind-aware master plan with open drainage corridors.","تُوجِّه مجاري MERIT Hydro، والعواصف التصميمية المشتقة من CHIRPS، والطلب على المياه، إعدادَ مخطط عام يراعي اتجاه الرياح ويُبقي ممرات التصريف مفتوحة."]]
+ .map(([e,a,de,da])=>`<div><b>${T(e,a)}</b>${T(de,da)}</div>`).join("");
+const AUTH="<b>Mohamed A. Alkamel<sup>1,*</sup>, Abdalgader Hmza Ibrahem Hmza<sup>2</sup>, Eiman Eisa Ahmed Elhaj<sup>3</sup></b>";
+q("#cite").innerHTML=T("<b>Cite</b><br><span dir='ltr' style='display:block;text-align:left'>"+AUTH+".<br>Siting a Dairy Production City: A GIS-Based Multi-Criteria Spatial Suitability Assessment in Khartoum State, Sudan. Manuscript under review, 2026.</span>",
+  "<b>الاستشهاد</b><br><span dir='ltr' style='display:block;text-align:left'>"+AUTH+".<br>Siting a Dairy Production City: A GIS-Based Multi-Criteria Spatial Suitability Assessment in Khartoum State, Sudan. مخطوطة قيد التحكيم، 2026.</span>");
+q("#lic").innerHTML=T("Data CC BY 4.0 · code MIT<br>Population: WorldPop 2020. Indicative hydrology; field surveys are needed before design.","البيانات: CC BY 4.0 · الشيفرة: MIT<br>بيانات السكان: WorldPop 2020. التقديرات الهيدرولوجية استرشادية، ويلزم إجراء مسوحات ميدانية قبل التصميم التفصيلي.");
+
+const MODES=[["S","Suitability","الملاءمة المكانية"],["K","Constraints","القيود"],["F","Flood-prone land","الأراضي المعرّضة للفيضانات"],["W","Distance to the Nile","المسافة إلى النيل"],["H","Heat","الإجهاد الحراري"],["P","Population","السكان"],
+  ["suit_idx","Suitability index","مؤشر الملاءمة"],["flowacc","Drainage","التصريف"],["dem","Elevation","الارتفاع"],["lulc","Land cover","الغطاء الأرضي"],["img","Satellite","صور فضائية"]];
+let CAT=null,gRas,gImg,gNile,gStr;let mode="S",D,proj,hexes,fac,auto=null;
+q("#mtog").innerHTML=MODES.map(([v,e,a])=>`<button type="button" data-v="${v}">${T(e,a)}</button>`).join("");
+q("#mtog").querySelectorAll("button").forEach(b=>b.onclick=()=>{mode=b.dataset.v;auto&&clearInterval(auto);auto=null;paint()});
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const BLUE=["#dbe9f6","#9ecae1","#4292c6","#1b5fa8","#0b3c78"],HEAT=["#4575b4","#abd9e9","#ffffbf","#fdae61","#d73027"],POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];
+const WD=d3.scaleThreshold().domain([5,10,20,35]).range(["#08519c","#3182bd","#6baed6","#bdd7e7","#eff3ff"]);
+const HT=d3.scaleThreshold().domain([41.5,42.3,43,43.8]).range(HEAT),FL=d3.scaleThreshold().domain([.2,.4,.6,.8]).range(BLUE);
+const popc=()=>d3.scaleThreshold().domain([25,250,1000,5000]).range(DB.theme()==="light"?POPL:POPD);
+const FILL={S:h=>h.c>1?DB.SUIT[h.c-1]:cssv("--hex1"),K:h=>h.k?DB.CONS[h.k-1][0]:cssv("--hex0"),F:h=>h.f>0?FL(h.f):cssv("--hex0"),W:h=>WD(h.d),H:h=>HT(h.t),P:h=>popc()(h.p)};
+const HL={S:[T("Suitability class","فئة الملاءمة"),[5,4,3,2].map(k=>[DB.SUIT[k-1],T(["","","Low","Moderate","High","Very high"][k],["","","منخفضة","متوسطة","مرتفعة","مرتفعة جدًا"][k])]).concat([["var(--hex1)",T("Not suitable / constrained","غير ملائمة / مقيدة")]])],
+ K:[T("Dominant constraint","القيد السائد"),[0,1,2,4,6].map(i=>[DB.CONS[i][0],T(DB.CONS[i][1],DB.CONS[i][2])]).concat([["var(--hex0)",T("Buildable","قابلة للبناء")]])],
+ F:[T("Share of hexagon that is flood-prone","نسبة الأرض المعرّضة للفيضانات في الخلية"),BLUE.slice().reverse().map((c,i)=>[c,["80–100%","60–80%","40–60%","20–40%","< 20%"][i]])],
+ W:[T("Distance to Nile water","المسافة إلى مياه النيل"),WD.range().map((c,i)=>[c,["< 5 km","5–10 km","10–20 km","20–35 km","> 35 km"][i]])],
+ H:[T("Mean day land surface temperature","متوسط درجة حرارة سطح الأرض نهارًا"),HEAT.slice().reverse().map((c,i)=>[c,["> 43.8 °C","43.0–43.8","42.3–43.0","41.5–42.3","< 41.5 °C"][i]])],
+ P:[T("Residents per hexagon (5.8 km²)","عدد السكان في الخلية (5.8 كم²)"),null]};
+function hleg(){const el=q("#hleg");let h="";const nile=`<div><i style="background:${C.nile}"></i>${T("Nile system","منظومة النيل")}</div><div><svg width="14" height="14"><path d="${d3.symbol(d3.symbolStar,70)()}" transform="translate(7,7)" fill="${C.RD}" stroke="#fff"/></svg>${T("Selected core, Um Badda","النواة المختارة، أم بدة")}</div>`;
+  if(HL[mode]){const [t,rows]=HL[mode];const rr=rows||popc().range().slice().reverse().map((c,i)=>[c,["> 5,000","1,000–5,000","250–1,000","25–250","< 25"][i]]);h=`<b>${t}</b>`+rr.map(([c,l])=>`<div><i style="background:${c}"></i><span dir="auto">${l}</span></div>`).join("")}
+  else if(mode==="img")h=`<b>${T("Esri World Imagery","صور Esri World Imagery")}</b>`;
+  else if(CAT){const R=CAT.rasters.find(r=>r.id===mode);h=`<b>${T(R.en,R.ar)}</b>`+(R.kind==="c"?`<div class="grad" style="background:linear-gradient(90deg,${R.stops.join(",")})"></div><div class="gl" dir="ltr"><span>${R.lab[0]}</span><span>${R.lab[1]}</span></div>`:R.cls.slice(0,6).map(c=>`<div><i style="background:${c.c}"></i>${T(c.en,c.ar)}</div>`).join(""))}
+  el.innerHTML=h+nile}
+function paint(dur){q("#mtog").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===mode));
+  const hx=!!FILL[mode];hexes.transition().duration(dur??700).attr("fill-opacity",hx?.92:0).style("stroke-opacity",hx?1:0);
+  if(hx)hexes.transition().duration(dur??700).attr("fill",FILL[mode]).attr("fill-opacity",.92);
+  gImg.style("display",mode==="img"?null:"none");if(mode==="img"&&gImg.selectAll("image").empty())tileImg();
+  gStr.transition().duration(500).style("opacity",mode==="flowacc"||mode==="F"?1:0);
+  gRas.selectAll("image").transition().duration(500).style("opacity",function(){return this.dataset.id===mode?.95:0});
+  if(CAT&&!hx&&mode!=="img"&&gRas.select(`image[data-id="${mode}"]`).empty()){const R=CAT.rasters.find(r=>r.id===mode);const [x0,y0]=proj([R.b[0],R.b[3]]),[x1,y1]=proj([R.b[2],R.b[1]]);
+    gRas.append("image").attr("data-id",R.id).attr("href","data/"+R.src).attr("x",x0).attr("y",y0).attr("width",x1-x0).attr("height",y1-y0).attr("preserveAspectRatio","none").style("opacity",0).transition().duration(500).style("opacity",.95)}
+  fac.selectAll("*").remove();
+  if(mode==="S")D.regions.forEach(r=>{const [a,b]=proj(r.xy);const g=fac.append("g").attr("transform",`translate(${a},${b})`);g.append("circle").attr("r",8).attr("fill","#fff").attr("stroke",r.fit?C.ink:"#8a95a0").attr("stroke-width",1.2);
+    g.append("text").attr("y",3.5).attr("text-anchor","middle").style("font","700 9px var(--sans)").attr("fill","#111").text(r.rank)});
+  const [x,y]=proj(D.core.xy);const pl=fac.append("circle").attr("cx",x).attr("cy",y).attr("r",9).attr("fill","none").attr("stroke",C.RD).attr("stroke-width",1.5);
+  (function pulse(){pl.attr("r",9).attr("opacity",1).transition().duration(1800).ease(d3.easeCubicOut).attr("r",40).attr("opacity",0).on("end",pulse)})();
+  DB.star(fac,x,y,{rec:1,area:300,col:C.RD});hleg()}
+addEventListener("themechange",()=>D&&paint(300));
+DB.load("").then(d=>{D=d;const k=D.kpi;
+  q("#nums").innerHTML=[[k.hi_pct+"%",T("of Khartoum State is highly or very highly suitable","من مساحة ولاية الخرطوم ذات ملاءمة مرتفعة أو مرتفعة جدًا"),T(`${DB.fint(k.c4)} + ${DB.fint(k.c5)} km²`,`${DB.fint(k.c4)} + ${DB.fint(k.c5)} كم²`)],
+   [k.flood_pct+"%",T("of the state removed as flood-prone","من مساحة الولاية مستبعدة لتعرّضها للفيضانات"),T("largest of eight constraints","أكبر القيود الثمانية")],
+   [k.core_idx.toFixed(2),T("mean index of the selected core, of 5","متوسط مؤشر الملاءمة للنواة المختارة من 5"),T("Um Badda · 5 × 4 km","أم بدة · 5 × 4 كم")],
+   [T(k.nile_km+" km",k.nile_km+" كم"),T("from the core to the White Nile","المسافة من النواة إلى النيل الأبيض"),T("≈ 37 m pumping lift","ارتفاع ضخ نحو 37 م")]].map(([b,t,m])=>`<div><b><span dir="auto" style="unicode-bidi:isolate">${b}</span></b><span>${t}</span><small><span dir="auto">${m}</span></small></div>`).join("");
+  const dm=D.demand,tot=d3.sum(Object.values(dm));
+  const B=[["fodder","Fodder irrigation","ري الأعلاف","2,011 ha of centre pivots","2,011 هكتارًا من الري المحوري"],["herd","Herd and barns","القطيع والحظائر","drinking, cooling, cleaning","الشرب والتبريد والنظافة"],
+   ["residents","Residents","السكان","workers' housing","مساكن العاملين"],["milk","Milk processing","تصنيع الألبان","plant and cold stores","المصنع ومخازن التبريد"]];
+  q("#bars").innerHTML=B.map(([key,e,a,ne,na],i)=>`<div class="row ${i===0?"cur":""}"><span class="n">${T(e,a)}<small>${T(ne,na)}</small></span><span class="t"><i data-w="${Math.max(1,dm[key]/dm.fodder*100)}"></i></span><b>${DB.fint(dm[key])}</b></div>`).join("")
+   +`<div class="row"><span class="n"><b style="font:600 14px var(--sans);text-align:start">${T("Total","الإجمالي")}</b><small>${T("about 1.0 m³/s · 0.11% of mean White Nile flow","نحو 1.0 م³/ث · 0.11% من متوسط تصريف النيل الأبيض")}</small></span><span></span><b>${DB.fint(tot)}</b></div>`;
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){q("#bars").querySelectorAll("i").forEach(i=>i.style.width=i.dataset.w+"%");io.disconnect()}}),{threshold:.3});io.observe(q("#bars"));
+  DB.sig(q("#sig"));DB.credit(d3.select("#osm"));const svg=d3.select("#mini");const r=svg.node().getBoundingClientRect();
+  const wide=r.width>820,RTL=document.documentElement.dir==="rtl";const bx=wide?(RTL?[[300,150],[r.width*0.52,r.height-120]]:[[r.width*0.47,140],[r.width-70,r.height-140]]):[[10,10],[r.width-10,r.height-10]];
+  proj=d3.geoMercator().fitExtent(bx,{type:"Feature",geometry:D.loc});const path=d3.geoPath(proj);
+  const tg=svg.append("g").attr("class","tiles").style("filter","grayscale(1)").style("opacity",.9);DB.tiles(tg,proj,r.width,r.height);
+  const f=svg.append("defs").append("filter").attr("id","gl").attr("x","-20%").attr("y","-20%").attr("width","140%").attr("height","140%");
+  f.append("feGaussianBlur").attr("stdDeviation",6).attr("result","b");const m=f.append("feMerge");m.append("feMergeNode").attr("in","b");m.append("feMergeNode").attr("in","SourceGraphic");
+  svg.append("path").datum(D.loc).attr("d",path).style("fill","var(--hex0)").style("stroke","var(--ink3)").attr("stroke-width",1.2);
+  svg.append("clipPath").attr("id","cl").append("path").datum(D.loc).attr("d",path);gImg=svg.append("g").style("display","none").attr("clip-path","url(#cl)");gRas=svg.append("g");
+  hexes=svg.append("g").attr("filter","url(#gl)").selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).style("stroke","var(--bg)").attr("stroke-width",.4).attr("fill",cssv("--hex0"));
+  gStr=svg.append("g").style("pointer-events","none").style("opacity",0);gNile=svg.append("g").style("pointer-events","none");
+  fetch("data/layers/nile.geojson").then(r=>r.json()).then(J=>gNile.selectAll("path").data(J.features).join("path").attr("d",path).attr("fill",C.nile).attr("stroke",C.nile).attr("stroke-width",.6));
+  fetch("data/layers/drainage.geojson").then(r=>r.json()).then(J=>gStr.selectAll("path").data(J.features).join("path").attr("d",path).attr("fill","none").attr("stroke","#1b5fa8").attr("stroke-linecap","round").attr("stroke-width",f=>[0,.6,1,1.6,2.4][f.properties.cls]));
+  window.tileImg=()=>{const S=proj.scale(),[tx,ty]=proj.translate(),z=Math.min(16,Math.ceil(Math.log2(2*Math.PI*S/256))),n=2**z,ts=2*Math.PI*S/n,ox=tx-Math.PI*S,oy=ty-Math.PI*S;
+    for(let i=Math.floor(-ox/ts);i<=Math.floor((r.width-ox)/ts);i++)for(let j=Math.floor(-oy/ts);j<=Math.floor((r.height-oy)/ts);j++)gImg.append("image").attr("href",`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${i}`).attr("x",ox+i*ts).attr("y",oy+j*ts).attr("width",ts+.5).attr("height",ts+.5)};
+  fetch("data/layers/layers.json").then(r=>r.json()).then(c=>{CAT=c;hleg()});
+  fac=svg.append("g");paint();let i=1;auto=setInterval(()=>{mode=MODES[i++%MODES.length][0];if(!CAT&&!FILL[mode]&&mode!=="img")return;paint()},4200);window.READY=1});
+</script>
+</body>
+</html>

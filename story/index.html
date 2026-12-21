@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siting a Dairy Production City · Story</title>
+<meta name="description" content="How a dairy production city was sited in Khartoum State, Sudan: the milk crisis, the Nile, eleven AHP criteria, eight constraints, the selected core, its khors, its water and its master plan, in seventeen steps.">
+<meta name="theme-color" content="#eceff1">
+<meta name="author" content="Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman Eisa Ahmed Elhaj">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="../assets/dbs.js?v=5"></script>
+<script>window.LANG=DB.lang()</script>
+<style>
+/* VOICE a guided read: one finding per step, numbers from the paper
+   PICTURE Khartoum State: 5.8 km² hexagons coloured on the suitability ramp (red → green), the Nile in blue, the selected core as a vermilion star */
+:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+.prog{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));inset-inline:32px 170px;display:flex;gap:4px;z-index:5}
+.prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
+.prog button i{display:block;height:4px;background:#c3ccd4;transition:background .3s}
+.prog button.done i{background:#7d8892}.prog button.on i{background:var(--ink)}
+.prog .gap{width:8px;flex:none}
+.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:24px;z-index:6;display:flex;gap:18px;align-items:center}
+.top a,.top button{font:700 15px var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;padding:4px 2px;cursor:pointer}
+.top button{font-weight:600;color:var(--ink2)}
+#vis{position:fixed;inset:0;width:100%;height:100%;display:block;direction:ltr}
+.text{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));inset-inline-start:32px;width:min(400px,30vw);z-index:3}
+.kick{font:600 14px var(--sans);color:var(--ink2);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.kick i{width:10px;height:10px;display:inline-block}
+h1{font:700 clamp(28px,2.6vw,38px)/1.14 var(--serif);letter-spacing:-.012em;margin:0;text-wrap:balance}
+html[lang=ar] h1{letter-spacing:0;line-height:1.4}
+.body{margin:14px 0 0;font-size:17px;line-height:1.62;color:#26323d}
+html[lang=ar] .body{line-height:1.85}
+.body b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+.ends{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 16px/1 var(--sans);padding:13px 16px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.ends a.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.key{position:fixed;z-index:3;inset-inline-end:56px;top:150px;width:250px}
+.key .row{display:flex;gap:12px;margin:0 0 6px;opacity:0;transform:translateY(6px);animation:in .45s forwards}
+.key .sw{width:12px;flex:none;align-self:stretch;min-height:34px}
+.key .lab{font-size:15px;line-height:1.25;color:var(--ink2)}
+.key .lab b{display:block;font:700 21px/1.15 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.key .note{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.4}
+@keyframes in{to{opacity:1;transform:none}}
+.nav{position:fixed;inset-inline-start:32px;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
+.nav button{height:46px;border:0;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px}
+#prev{width:46px;justify-content:center;background:#fff;color:var(--ink)}#prev:disabled{opacity:.5;cursor:default}
+#next{background:var(--ink);color:#fff;padding:0 18px}
+html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.credit{position:fixed;inset-inline-start:32px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;margin:0}
+.osm{position:fixed;inset-inline-end:24px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--ink3);z-index:5;margin:0}.osm a{color:var(--ink3)}
+.load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:9;font:600 18px var(--serif);color:var(--ink2);transition:opacity .4s}
+.load.gone{opacity:0;pointer-events:none}
+svg text{font-family:var(--sans)}
+.veil{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 27%,transparent 36%,transparent 77%,color-mix(in srgb,var(--bg) 85%,transparent) 84%)}
+html[dir=rtl] .veil{transform:scaleX(-1)}
+.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);padding:8px 10px;font-size:14px;line-height:1.35;z-index:8;opacity:0;max-width:260px;box-shadow:0 4px 18px rgba(22,33,43,.12)}
+.tip b{display:block;font-size:15px}
+@media (max-width:820px){
+  body{overflow:auto}
+  .text{position:absolute;width:auto;inset-inline:16px}
+  h1{font-size:26px}.body{font-size:16px}
+  .key{position:absolute;inset-inline:16px;width:auto;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .key .row{margin:0}.key .lab b{font-size:17px}.key .sw{min-height:28px}
+  .prog{inset-inline:16px 16px;top:12px}.top{top:24px;inset-inline-end:16px;gap:14px}.text{top:64px}
+  .nav{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.credit{position:absolute;inset-inline-start:16px;bottom:auto;top:calc(100% - 4px)}.osm{display:none}
+  #vis{position:absolute}.veil{display:none}
+}
+</style>
+</head>
+<body>
+<div class="load" id="load">Loading Khartoum…</div>
+<svg id="vis" role="img" aria-label="Map of Khartoum State"></svg>
+<div class="veil"></div>
+<nav class="prog" id="prog" aria-label="Steps"></nav>
+<div class="top"><button id="langb" type="button"></button><a href="../web/" id="tomap"></a></div>
+<section class="text" aria-live="polite"><p class="kick" id="kick"></p><h1 id="title"></h1><div class="body" id="body"></div><div class="ends" id="ends"></div></section>
+<aside class="key" id="key"></aside>
+<div class="nav"><button id="prev" type="button" aria-label="Back"><span class="arr">←</span></button><button id="next" type="button"><span id="nextl"></span><span class="arr">→</span></button></div>
+<p class="credit" id="credit"></p><p class="osm" id="osm"></p>
+<div class="tip" id="tip"></div>
+<script>
+const AR=LANG==="ar";const C=DB.C;const T=(en,ar)=>AR?ar:en;
+const CH=[{n:3,c:C.navy,en:"Khartoum State",ar:"ولاية الخرطوم"},{n:4,c:C.YE,en:"The suitability model",ar:"نموذج الملاءمة"},{n:2,c:C.GD,en:"The site",ar:"الموقع"},
+  {n:4,c:C.nile,en:"Water and drainage",ar:"المياه والتصريف"},{n:2,c:C.OR,en:"The plan",ar:"المخطط"},{n:1,c:C.grey,en:"Robustness",ar:"متانة النتائج"},{n:1,c:C.ink,en:"Explore",ar:"الاستكشاف التفاعلي"}];
+let D,K,W,H,proj,path,svg,L={},cur=-1,box,view=null,VEC={},CAT=null;
+document.getElementById("langb").textContent=AR?"English":"عربي";document.getElementById("langb").onclick=()=>DB.switchLang(LANG);
+document.getElementById("tomap").innerHTML=T("Map","الخريطة")+' <span style="font-size:12px">✕</span>';
+DB.sig(document.getElementById("credit"));document.getElementById("load").textContent=T("Loading Khartoum…","جارٍ تحميل البيانات…");
+const SC=(labs)=>labs.map((l,i)=>({c:l[3]||DB.SUIT[i],b:l[0],l:T(l[1],l[2])}));
+const km2=v=>DB.fint(v)+T(" km²"," كم²"),ha=v=>v+T(" ha"," هكتار");
+const ZL={housing:["Housing","السكن"],admin:["Admin","الإدارة"],logistics:["Logistics","الخدمات اللوجستية"],green_buffer:["Shelterbelt","الحزام الشجري"],factory:["Milk plant","مصنع الألبان"],
+  feed:["Feed mill","مصنع الأعلاف"],vet:["Vet","البيطرة"],water:["Water","المياه"],solar:["Solar PV","الطاقة الشمسية"],farms:["Farm","مزرعة"],manure:["Manure","السماد"],lagoons:["Lagoons","أحواض المعالجة"]};
+
+/* ---------- the seventeen steps ---------- */
+const STEPS=[
+ {k:["Study area","منطقة الدراسة"],t:["Three cities where two Niles meet.","ثلاث مدن عند ملتقى النيلين."],
+  b:["Khartoum State covers <b>21,812 km²</b> at the confluence of the White and Blue Niles. Khartoum, Omdurman and Khartoum Bahri hold most of its <b>5.9 million</b> people (WorldPop 2020) in seven localities. Each hexagon here is 5.8 km², shaded by population.",
+     "تمتد ولاية الخرطوم على مساحة <b>21,812 كم²</b> عند ملتقى النيلين الأبيض والأزرق، وتضم مدنُ الخرطوم وأم درمان والخرطوم بحري معظمَ سكانها البالغ عددهم نحو <b>5.9 ملايين</b> نسمة (تقديرات WorldPop لعام 2020)، موزَّعين على سبع محليات. تبلغ مساحة كل خلية سداسية في هذه الخريطة 5.8 كم²، وتُظلَّل وفق الكثافة السكانية."],
+  s:{view:"state",hex:"pop",vec:["localities","nile","cities"]},key:()=>[{c:C.navy,b:km2(21812),l:T("state area, 7 localities","مساحة الولاية، 7 محليات")},{c:"#9aa6b1",b:T("5.9 M","5.9 ملايين"),l:T("residents, WorldPop 2020","نسمة، WorldPop 2020")},{c:C.nile,b:T("2 Niles","نيلان"),l:T("White and Blue Nile meet at Khartoum","يلتقي النيلان الأبيض والأزرق في الخرطوم")}]},
+ {k:["Why a dairy city","مسوّغات إنشاء مدينة الألبان"],t:["The war emptied the dairy herd.","أفرغت الحرب الولاية من قطيعها الحلوب."],
+  b:["Before April 2023 the state drew its milk from hundreds of small peri-urban farms. Officials reported in 2026 that milk cows had fallen from about <b>300,000</b> to fewer than <b>70,000</b>. A dairy city puts farms, processing, feed, utilities and housing on one planned site, which serves <b>SDG 2</b> (Zero Hunger) and, if it uses water well, <b>SDG 6</b> (Clean Water and Sanitation).",
+     "كانت الولاية تعتمد قبل أبريل 2023 على مئات المزارع الصغيرة المنتشرة في أطراف المدن لإمدادها بالحليب. وأفاد المسؤولون في عام 2026 بأن أعداد الأبقار الحلوب تراجعت من نحو <b>300,000</b> رأس إلى أقل من <b>70,000</b> رأس. وتجمع مدينة الألبان المتكاملة المزارعَ والتصنيعَ والأعلافَ والمرافقَ ومساكنَ العاملين في موقع واحد مخطَّط، بما يسهم في تحقيق <b>الهدف 2</b> (القضاء التام على الجوع)، وفي تحقيق <b>الهدف 6</b> (المياه النظيفة والنظافة الصحية) متى أُحسن استخدام المياه."],
+  s:{view:"state",hex:"faint",vec:["nile","cities"]},key:()=>[{c:C.RD,b:"300,000 → 70,000",l:T("milk cows, before the war and in 2026","الأبقار الحلوب قبل الحرب وفي عام 2026")},{c:"#DDA63A",b:T("SDG 2","الهدف 2"),l:T("Zero Hunger · targets 2.1, 2.3, 2.4","القضاء التام على الجوع · الغايات 2.1 و2.3 و2.4")},{c:"#26BDE2",b:T("SDG 6","الهدف 6"),l:T("Clean Water and Sanitation · 6.3–6.6","المياه النظيفة والنظافة الصحية · 6.3–6.6")}]},
+ {k:["Water","المياه"],t:["Water lies along the Nile, and so do the floods.","المياه على امتداد النيل، وكذلك الفيضانات."],
+  b:["A dairy city needs reliable water, and in this arid plain (about <b>128 mm</b> of rain a year) that means the Nile. But the land next to the river is also where floods reach. The best site has to be close to the water and above it.",
+     "تحتاج مدينة الألبان إلى مصدر مائي موثوق، وهو في هذا السهل الجاف (نحو <b>128 مم</b> من الأمطار سنويًا) نهرُ النيل. غير أن الأراضي المحاذية للنهر هي ذاتها الأراضي التي تبلغها الفيضانات؛ ولذا ينبغي أن يكون الموقع الأمثل قريبًا من المياه ومرتفعًا عن منسوبها في آنٍ واحد."],
+  s:{view:"state",hex:"W",vec:["nile"]},key:()=>[["#08519c","< 5 km","أقل من 5 كم"],["#3182bd","5–10 km","5–10 كم"],["#6baed6","10–20 km","10–20 كم"],["#bdd7e7","20–35 km","20–35 كم"],["#eff3ff","> 35 km","أكثر من 35 كم"]].map(([c,e,a])=>({c,b:T(e,a),l:T("to Nile water","إلى مياه النيل")})),note:["Mean distance of each hexagon to the Nile system (JRC surface water)","متوسط بُعد كل خلية عن منظومة النيل (بيانات المياه السطحية JRC)"]},
+ {k:["11 criteria, AHP","أحد عشر معيارًا، التحليل الهرمي"],t:["Water and flood safety carry 40% of the weight.","للمياه والأمان من الفيضانات 40% من الوزن الكلي."],
+  b:["Eleven criteria were scored from 1 to 5 on a 250 m grid and weighted by the Analytic Hierarchy Process. Pairwise judgements follow a bounded rule, so every judgement lies between 1/9 and 9. The matrix is consistent (<b>CR = {CR}</b>, well under 0.10).",
+     "قُيِّمت أحد عشر معيارًا على مقياس من 1 إلى 5 على شبكة بدقة 250 م، ثم رُجِّحت بعملية التحليل الهرمي (AHP). واشتُقَّت أحكام المقارنة الزوجية وفق قاعدة محدودة النطاق تضمن انحصار كل حكم بين 1/9 و9. وجاءت المصفوفة متسقة (<b>CR = {CR}</b>، وهي أدنى بكثير من الحد المقبول 0.10)."],
+  s:{view:"state",hex:"faint",chart:"ahp"},key:()=>D.ahp.w.map((w,i)=>[w,i]).slice(0,4).map(([w,i])=>({c:{env:C.GD,soc:C.OR,phy:C.grey}[DB.CRIT[i][3]],b:(w*100).toFixed(2)+"%",l:DB.CRIT[i][0]+" · "+T(DB.CRIT[i][1],DB.CRIT[i][2])})),note:["Environment and resources 55.9% · socio-economic and access 31.0% · physical 13.1%","البيئة والموارد 55.9% · العوامل الاجتماعية والاقتصادية وإمكانية الوصول 31.0% · العوامل الطبيعية والهندسية 13.1%"]},
+ {k:["Flood safety","الأمان من الفيضانات"],t:["The two heaviest criteria pull against each other.","يتعارض المعياران الأعلى وزنًا أحدهما مع الآخر."],
+  b:["Flood safety takes the lower of two scores: height above the Nile and Height Above Nearest Drainage (HAND), which finds the khors. Water scores best within 5 km of the Nile, exactly where the floodplain and the khors score worst. The site must sit on the narrow band where both are good.",
+     "يُحتسب الأمان من الفيضانات بأدنى قيمتين: الارتفاع فوق منسوب النيل، والارتفاع فوق أقرب مجرى تصريف (HAND) الذي يكشف مواضع الخيران. ويبلغ معيار المياه أعلى درجاته ضمن 5 كم من النيل، وهو النطاق ذاته الذي تنال فيه السهول الفيضية والخيران أدنى درجات الأمان؛ ولذا يتعين أن يقع الموقع في الشريط الضيق الذي يجتمع فيه المعياران."],
+  s:{view:"state",hex:"FS",vec:["nile"]},key:()=>SC([["5","safe: > 20 m above the Nile, HAND > 4 m","آمن: > 20 م فوق النيل، HAND > 4 م"],["4","",""],["3","",""],["2","",""],["1","flood-prone: < 4 m above the Nile or HAND < 1 m","معرّض للفيضان: < 4 م فوق النيل أو HAND < 1 م"]].map((x,i)=>[x[0],x[1]||T("flood-safety score","درجة الأمان"),x[2]||"درجة الأمان من الفيضانات",DB.SUIT[4-i]])),note:["Mean C2 score of the buildable land in each hexagon","متوسط درجة المعيار C2 للأراضي القابلة للبناء في كل خلية"]},
+ {k:["Constraints","القيود"],t:["A third of the state is flood-prone.","ثلث مساحة الولاية معرّض للفيضانات."],
+  b:["Eight constraints remove land that must not be built on. The flood rule is by far the largest, at <b>{FK}</b> (<b>33.4%</b> of the state), followed by village and urban buffers. <b>{BU}</b> (59.8%) stay buildable.",
+     "تستبعد ثمانية قيود الأراضي التي لا يجوز البناء عليها. وتُعدّ قاعدة الفيضانات أوسعها نطاقًا بفارق كبير، إذ تستبعد <b>{FK}</b> (<b>33.4%</b> من مساحة الولاية)، تليها نطاقات حماية القرى والمراكز الحضرية. ويتبقى <b>{BU}</b> (59.8%) من الأراضي قابلةً للبناء."],
+  s:{view:"state",hex:"K",vec:["nile"]},key:()=>[{c:DB.CONS[0][0],b:km2(K.cons.flood_prone),l:T("flood-prone land","أراضٍ معرّضة للفيضانات")},{c:DB.CONS[1][0],b:km2(K.cons.village_buffer),l:T("village buffer, 1 km","نطاق حماية القرى، 1 كم")},{c:DB.CONS[2][0],b:km2(K.cons.urban_core_buffer),l:T("urban core buffer, 3 km","نطاق حماية المراكز الحضرية، 3 كم")},{c:"#d9dde1",b:km2(K.buildable),l:T("buildable after all constraints","قابلة للبناء بعد تطبيق جميع القيود")}],note:["Dominant constraint in hexagons that are mostly excluded; areas overlap","القيد السائد في الخلايا المستبعدة في معظمها؛ وتتداخل المساحات"]},
+ {k:["Suitability","الملاءمة المكانية"],t:["Only 12% of the state is highly suitable.","لا تتجاوز الأراضي عالية الملاءمة 12% من مساحة الولاية."],
+  b:["The weighted overlay leaves two bands of high suitability: along the White Nile south-west of Omdurman and along the main Nile north of Khartoum Bahri, where water within 5–10 km meets the 10–25 km market ring. The eastern Butana plain is buildable but mostly moderate.",
+     "يُبرز التراكب الموزون نطاقين عاليي الملاءمة: أحدهما على امتداد النيل الأبيض جنوب غرب أم درمان، والآخر على امتداد نهر النيل شمال الخرطوم بحري، حيث تجتمع المياه على بُعد 5–10 كم مع حلقة الأسواق الممتدة بين 10 و25 كم. أما سهل البطانة شرقًا فقابل للبناء، لكن ملاءمته متوسطة في الغالب."],
+  s:{view:"state",hex:"S",vec:["nile"]},key:()=>[[5,"very high","مرتفعة جدًا"],[4,"high","مرتفعة"],[3,"moderate","متوسطة"],[2,"low","منخفضة"]].map(([k,e,a])=>({c:DB.SUIT[k-1],b:km2(K.cls[k]),l:T("class "+k+", "+e,"الفئة "+k+"، "+a)})),note:["Suitability class of the mean index of the buildable land in each hexagon","فئة الملاءمة لمتوسط المؤشر في الأراضي القابلة للبناء داخل كل خلية"]},
+ {k:["Candidate regions","المناطق المرشحة"],t:["Thirteen regions, three that can hold the core.","ثلاث عشرة منطقة مرشحة، ثلاث منها فقط تستوعب النواة."],
+  b:["Contiguous class-4 and class-5 land formed <b>13</b> regions of at least 20 km². A 5 × 4 km core must be 95% buildable and clear of trunk roads; most regions are narrow strips broken by khors and village buffers, and only <b>3</b> can hold it. Region 1 gave the best core, with a final score of <b>0.91</b> against 0.58 for the next.",
+     "شكّلت الأراضي المتصلة من الفئتين الرابعة والخامسة <b>13</b> منطقة لا تقل مساحة كل منها عن 20 كم². ويُشترط في النواة البالغة أبعادها 5 × 4 كم أن تكون قابلة للبناء بنسبة 95% وخالية من الطرق السريعة؛ ولما كانت معظم المناطق أشرطةً ضيقة تقطعها الخيران ونطاقات حماية القرى، فلم تستوفِ هذا الشرط سوى <b>3</b> مناطق. وأفرزت المنطقة الأولى أفضل نواة، بدرجة نهائية بلغت <b>0.91</b> مقابل 0.58 للمنطقة التالية."],
+  s:{view:"state",hex:"S",dim:1,vec:["nile","candidates"],regions:1},key:()=>D.regions.filter(r=>r.fit).map(r=>({c:r.rank===1?C.RD:C.ink3,b:T("Region ","المنطقة ")+r.rank,l:T(`${r.a} km² · index ${r.i} · ${r.tm} min`,`${r.a} كم² · المؤشر ${r.i} · ${r.tm} دقيقة`)})),note:["Numbered by rank; dark rings can hold a 5 × 4 km core","مرقمة حسب الترتيب؛ الحلقات الداكنة تستوعب نواة 5 × 4 كم"]},
+ {k:["The selected core","النواة المختارة"],t:["Um Badda: a 5 × 4 km core on bare, dry ground.","أم بدة: نواة بأبعاد 5 × 4 كم على أرض جرداء جافة."],
+  b:["The core lies in Um Badda locality at 15.22° N, 32.37° E. Its mean index is <b>{CI}</b> of 5, with full scores for markets and land use, 4.5 for roads and 4.1 for water and flood safety. Heat (2.7) is its weakest criterion. The land is bare, with a mean slope of <b>1.6%</b>.",
+     "تقع النواة في محلية أم بدة عند خط العرض 15.22° شمالًا وخط الطول 32.37° شرقًا، ويبلغ متوسط مؤشر ملاءمتها <b>{CI}</b> من 5، مع درجات كاملة لمعياري الأسواق واستخدامات الأراضي، و4.5 للطرق، و4.1 للمياه والأمان من الفيضانات، بينما يمثل الإجهاد الحراري (2.7) أضعف معاييرها. والأرض جرداء، ومتوسط انحدارها <b>1.6%</b>."],
+  s:{view:"um",ras:"suit_idx",vec:["nile","roads","core"]},key:()=>[{c:C.RD,b:K.core_idx.toFixed(2),l:T("mean suitability index, of 5","متوسط مؤشر الملاءمة من 5")},{c:C.OR,b:K.lst+" °C",l:T("mean day LST, its weakest criterion","متوسط درجة حرارة السطح نهارًا، وهو أضعف معاييرها")},{c:C.grey,b:"1.6%",l:T("mean slope · bare land","متوسط الانحدار · أرض جرداء")},{c:C.ink,b:ha("2,000"),l:T("core area, 5 × 4 km","مساحة النواة، 5 × 4 كم")}],note:["Suitability index at 250 m, buildable land only","مؤشر الملاءمة بدقة 250 م، للأراضي القابلة للبناء فقط"]},
+ {k:["State drainage","شبكة التصريف في الولاية"],t:["About 3,450 km of khors and wadis drain to the Nile.","نحو 3,450 كم من الخيران والأودية تصبّ في النيل."],
+  b:["A D8 flow model on NASADEM (250 m) maps every channel draining 25 km² or more. The largest wadis, over 2,000 km², cross the north-west and the Butana plain. No channel draining 100 km² or more crosses the core; the nearest lies about <b>5 km</b> away.",
+     "رُسمت، باستخدام نموذج الجريان D8 على نموذج الارتفاع الرقمي NASADEM (بدقة 250 م)، جميعُ المجاري التي تزيد مساحة أحواض تصريفها على 25 كم². وتعبر أكبرُ الأودية، التي تتجاوز أحواضها 2,000 كم²، الشمالَ الغربي وسهلَ البطانة. ولا يعبر النواةَ أيُّ مجرى يبلغ حوضه 100 كم² أو أكثر، إذ يقع أقربها على بُعد نحو <b>5 كم</b>."],
+  s:{view:"state",hex:"faint",vec:["nile","drainage","core"]},key:()=>[[4,"> 2,000 km²","> 2,000 كم²","wadis","أودية"],[3,"500–2,000 km²","500–2,000 كم²","wadis","أودية"],[2,"100–500 km²","100–500 كم²","khors","خيران"],[1,"25–100 km²","25–100 كم²","khors","خيران"]].map(([k,e,a,le,la])=>({c:["","#9ecae1","#4292c6","#1b5fa8","#0b3c78"][k],b:T(e,a),l:T(le+", by catchment area",la+"، حسب مساحة الحوض")})),note:["NASADEM 250 m, D8 flow accumulation (pysheds), Nile burned in by 15 m","NASADEM بدقة 250 م، تراكم الجريان D8 (pysheds)، مع تعميق مجرى النيل 15 م"]},
+ {k:["Khors in the core","الخيران داخل النواة"],t:["Three khors cross the core, and they stay open.","تعبر النواةَ ثلاثةُ خيران، وتبقى مفتوحة."],
+  b:["At 90 m, MERIT Hydro shows three khor channels crossing the core from north-west to south-east towards the White Nile; the largest drains <b>{UPA} km²</b>. The JRC record shows no surface water in the core from 1984 to 2021, but the khors carry storm runoff for hours. They are kept as <b>{CORR} ha</b> of 60 m drainage corridors, with no building on them.",
+     "يكشف نموذج MERIT Hydro بدقة 90 م ثلاثةَ مجارٍ للخيران تعبر النواة من الشمال الغربي إلى الجنوب الشرقي باتجاه النيل الأبيض، يبلغ حوض أكبرها <b>{UPA} كم²</b>. ولا يُظهر سجل JRC أي مياه سطحية في النواة بين عامي 1984 و2021، غير أن هذه الخيران تنقل جريان العواصف لساعات بعد هطولها؛ ولذا خُصِّص لها <b>{CORR} هكتارًا</b> من ممرات التصريف بعرض 60 م، يُحظر فيها البناء."],
+  s:{view:"core",vec:["zones","corridors","khor","core"],zfade:1},key:()=>[{c:C.khor,b:K.upa_max+T(" km²"," كم²"),l:T("largest catchment crossing the core","أكبر حوض تصريف يعبر النواة")},{c:"#64b5f6",b:ha(K.corr_ha),l:T("drainage corridors, 7.7% of the core","ممرات التصريف، 7.7% من النواة")},{c:C.grey,b:T("none","لا توجد"),l:T("surface water seen by JRC, 1984–2021","مياه سطحية رصدها JRC، 1984–2021")}]},
+ {k:["Design storms","العواصف التصميمية"],t:["A 25-year storm brings 24 mm in a day.","تجلب عاصفة الـ25 عامًا 24 مم في يوم واحد."],
+  b:["CHIRPS rainfall over the core averaged <b>128 mm</b> a year in 1981–2024. A Gumbel fit to the annual maximum daily rain gives <b>20</b>, <b>24</b> and <b>30 mm</b> for the 10-, 25- and 100-year storms. On the largest khor the 25-year storm gives a peak of about <b>4 m³/s</b>, and the 100-year storm about 8 m³/s.",
+     "بلغ متوسط الأمطار السنوية فوق النواة وفق بيانات CHIRPS نحو <b>128 مم</b> خلال الفترة 1981–2024. ويُعطي توفيق توزيع Gumbel لأقصى هطول يومي سنوي قيمًا قدرها <b>20</b> و<b>24</b> و<b>30 مم</b> لفترات الرجوع 10 و25 و100 عام على التوالي. ويُولِّد هطول الـ25 عامًا في أكبر الخيران تصريفًا أقصى يقارب <b>4 م³/ث</b>، ويبلغ نحو 8 م³/ث لهطول الـ100 عام."],
+  s:{view:"core",vec:["khor","core"],chart:"rain"},key:()=>[["100","30","#0b3c78"],["25","24.3","#1b5fa8"],["10","20.3","#4292c6"]].map(([r,v,c])=>({c,b:v+T(" mm"," مم"),l:T(r+"-year daily rainfall (Gumbel)","هطول يومي لفترة رجوع "+r+" عامًا (Gumbel)")})).concat([{c:"#b9c2c9",b:T("128 mm","128 مم"),l:T("mean annual rainfall, 1981–2024","متوسط الأمطار السنوية، 1981–2024")}])},
+ {k:["Water and the Nile","المياه والنيل"],t:["The core is 3.9 km from the White Nile.","تبعد النواة 3.9 كم عن النيل الأبيض."],
+  b:["The dairy city would use about <b>87,300 m³</b> a day (1.0 m³/s), <b>95%</b> of it for fodder irrigation. That is 0.11% of the mean White Nile flow, but Sudan already withdraws more water than it renews. A pipe of <b>3.9 km</b> reaches the river, with a lift of about <b>37 m</b> and about 0.5 MW of pumping.",
+     "تحتاج مدينة الألبان إلى نحو <b>87,300 م³</b> من المياه يوميًا (1.0 م³/ث)، يذهب <b>95%</b> منها لري الأعلاف. ويعادل ذلك 0.11% من متوسط تصريف النيل الأبيض، غير أن السودان يسحب أصلًا من المياه أكثر مما يتجدد منها. ويصل خط أنابيب بطول <b>3.9 كم</b> النواةَ بالنهر، بارتفاع ضخ يقارب <b>37 م</b> وقدرة ضخ تبلغ نحو 0.5 ميغاواط."],
+  s:{view:"link",vec:["nile","nilelink","access","core","zones"],zfade:1,linklab:1},key:()=>[{c:"#0b5394",b:T("3.9 km","3.9 كم"),l:T("shortest link to the White Nile","أقصر وصلة إلى النيل الأبيض")},{c:"#6aa84f",b:"82,627",l:T("m³/day for fodder irrigation","م³/يوم لري الأعلاف")},{c:C.grey,b:"4,650",l:T("m³/day for herd, residents and milk","م³/يوم للقطيع والسكان وتصنيع الألبان")},{c:C.OR,b:T("≈ 37 m","≈ 37 م"),l:T("pumping lift · ≈ 0.5 MW · 4.6 GWh/yr","ارتفاع الضخ · ≈ 0.5 ميغاواط · 4.6 غيغاواط ساعة/سنة")}]},
+ {k:["Master plan and wind","المخطط العام والرياح"],t:["Housing upwind, farms and lagoons downwind.","السكن عكس اتجاه الرياح، والمزارع وأحواض المعالجة في اتجاهها."],
+  b:["ERA5-Land winds blew from the north in <b>77</b> of 120 months and from the south-west in <b>35</b>. Housing sits in the north-west corner behind a 48 ha shelterbelt, processing forms a central spine, and the six farm clusters, the manure yard and the lagoons lie south and east, downwind of housing in both seasons. No zone sits on a khor.",
+     "هبّت رياح ERA5-Land من الشمال في <b>77</b> شهرًا من أصل 120، ومن الجنوب الغربي في <b>35</b> شهرًا. ولذلك وُضع السكن في الركن الشمالي الغربي خلف حزام شجري بمساحة 48 هكتارًا، وتشكّل منشآت التصنيع محورًا مركزيًا، بينما تقع مجموعات المزارع الست وساحة السماد وأحواض المعالجة جنوبًا وشرقًا في اتجاه هبوب الرياح بعيدًا عن السكن في الموسمين. ولا يقع أي استخدام على مجرى خور."],
+  s:{view:"core",vec:["pivots","zones","corridors","khor","iroads","core"],zlab:1,rose:1},key:()=>[{c:"#f6b26b",b:ha("120"),l:T("workers' housing, north-west","مساكن العاملين، الشمال الغربي")},{c:"#3d85c6",b:ha("40"),l:T("milk plant and cold stores","مصنع الألبان ومخازن التبريد")},{c:"#8e7cc3",b:ha("300"),l:T("six dairy farm clusters","ست مجموعات لمزارع الألبان")},{c:"#6aa84f",b:ha("2,011"),l:T("fodder, 40 centre pivots","الأعلاف، 40 محورًا للري")}]},
+ {k:["Routes to market","مسارات التوزيع"],t:["All three city centres within 55 minutes.","المدن الثلاث جميعها في نطاق 55 دقيقة."],
+  b:["The main gate on the east side is <b>{ACC} km</b> by access road from the nearest main road. Shortest-time routes reach Omdurman in <b>45 min</b>, Khartoum Bahri in <b>52 min</b> and Khartoum in <b>55 min</b>, short enough for a daily cold chain.",
+     "تبعد البوابة الرئيسية في الجهة الشرقية <b>{ACC} كم</b> عن أقرب طريق رئيسي عبر طريق الوصول. وتبلغ المسارات الأقصر زمنًا أم درمان في <b>45 دقيقة</b>، والخرطوم بحري في <b>52 دقيقة</b>، والخرطوم في <b>55 دقيقة</b>، وهي مدد تتيح سلسلة تبريد يومية."],
+  s:{view:"routes",hex:"faint",vec:["nile","roads","routes","access","core","cities"]},key:()=>D.routes.slice().sort((a,b)=>a.min-b.min).map(r=>({c:C.rec,b:r.min+T(" min"," دقيقة"),l:T(r.city+", "+r.km+" km",{Khartoum:"الخرطوم","Omdurman":"أم درمان","Khartoum Bahri":"الخرطوم بحري"}[r.city]+"، "+r.km+" كم")}))},
+ {k:["Sensitivity and validation","الحساسية والتحقق"],t:["The core did not move in 22 weight tests.","لم تتغير النواة في 22 اختبارًا للأوزان."],
+  b:["Each weight was raised and lowered by 20% in turn. In all <b>22</b> runs the best core stayed in place, its mean index between <b>4.105</b> and <b>4.156</b>; markets and heat caused the largest swings. An independent Earth Engine script gave an index of <b>4.09</b> against 4.10.",
+     "رُفع كل وزن وخُفِّض بنسبة 20% بالتناوب، وظلت أفضل نواة في موضعها في جميع التشغيلات الـ<b>22</b>، وتراوح متوسط مؤشرها بين <b>4.105</b> و<b>4.156</b>؛ وكان لوزني الأسواق والإجهاد الحراري الأثر الأكبر في التذبذب. كما أعطى نص برمجي مستقل في Google Earth Engine مؤشرًا قدره <b>4.09</b> مقابل 4.10."],
+  s:{view:"state",hex:"faint",chart:"sens"},key:()=>[{c:C.ink,b:"22 / 22",l:T("runs with the same core","تشغيلات احتفظت بالنواة ذاتها")},{c:C.OR,b:"4.105–4.156",l:T("range of the mean index","مدى متوسط المؤشر")},{c:C.GD,b:"4.09 vs 4.10",l:T("Earth Engine vs Python","Earth Engine مقابل Python")}]},
+ {k:["Your turn","الاستكشاف التفاعلي"],t:["Change the weights yourself.","عدِّل الأوزان بنفسك."],
+  b:["Open the interactive map to switch layers, compare the candidate regions and move the AHP weights to see how the suitability of every hexagon changes.",
+     "تتيح الخريطة التفاعلية عرض الطبقات الموضوعية، والمقارنة بين المناطق المرشحة، وتعديل أوزان التحليل الهرمي لرصد تغيّر ملاءمة كل خلية سداسية."],
+  s:{view:"state",hex:"S",vec:["nile","core"]},ends:1,key:()=>[{c:C.GD,b:"12%",l:T("highly or very highly suitable","ملاءمة مرتفعة أو مرتفعة جدًا")},{c:C.RD,b:K.core_idx.toFixed(2),l:T("selected core, Um Badda","النواة المختارة، أم بدة")},{c:C.nile,b:T("3.9 km","3.9 كم"),l:T("to the White Nile","إلى النيل الأبيض")},{c:C.OR,b:T("≤ 55 min","≤ 55 دقيقة"),l:T("to all three cities","إلى المدن الثلاث")}]}
+];
+const fillText=s=>s.replace(/\{(\w+)\}/g,(m,k)=>({CR:D.ahp.cr,FK:km2(K.flood_km2),BU:km2(K.buildable),CI:K.core_idx.toFixed(2),UPA:K.upa_max,CORR:K.corr_ha,ACC:K.access_km})[k]??m);
+
+/* ---------- progress bar ---------- */
+const prog=document.getElementById("prog");let si=0;
+CH.forEach((ch,ci)=>{for(let i=0;i<ch.n;i++){const b=document.createElement("button");b.type="button";const k=si++;b.dataset.i=k;b.innerHTML="<i></i>";
+  b.setAttribute("aria-label",T(`Step ${k+1}: `,`المرحلة ${k+1}: `)+T(ch.en,ch.ar));b.onclick=()=>go(k);prog.appendChild(b)}
+  if(ci<CH.length-1){const g=document.createElement("span");g.className="gap";prog.appendChild(g)}});
+const chOf=i=>{let a=0;for(const ch of CH){if(i<a+ch.n)return ch;a+=ch.n}};
+
+/* ---------- map ---------- */
+const bb=(x0,y0,x1,y1)=>({type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]});
+function frame(v){const [cx,cy]=D.core.xy;
+  if(v==="um")return bb(cx-.2,cy-.15,cx+.2,cy+.17);
+  if(v==="core")return bb(cx-.03,cy-.026,cx+.03,cy+.026);
+  if(v==="link")return bb(cx-.03,cy-.04,cx+.06,cy+.03);
+  if(v==="routes"){const xs=D.cities.map(c=>c.xy[0]).concat(cx),ys=D.cities.map(c=>c.xy[1]).concat(cy);return bb(d3.min(xs)-.08,d3.min(ys)-.05,d3.max(xs)+.08,d3.max(ys)+.06)}
+  return D.loc}
+function layout(v){
+  W=innerWidth;H=innerHeight;const mob=W<=820;
+  svg.attr("width",W).attr("height",mob?Math.max(H,760):H);
+  if(mob){const tb=document.querySelector(".text").getBoundingClientRect();const kt=tb.bottom+12;document.getElementById("key").style.top=kt+"px";
+    const top=kt+(document.getElementById("key").offsetHeight||60)+8;box=[[16,top],[W-16,Math.max(top+300,H-76)]]}
+  else{const tw=Math.min(400,W*.30)+64;box=AR?[[310+40,72],[W-tw-20,H-70]]:[[tw+20,72],[W-320,H-70]]}
+  proj=d3.geoMercator().fitExtent(box,{type:"Feature",geometry:frame(v)});path=d3.geoPath(proj);
+}
+const POPL=["#f2f4f6","#dfe4e8","#c3ccd4","#9aa6b1","#6b7884"],POPD=["#141d24","#24384a","#3a5d7d","#5f8fb8","#a3cdf0"];const popc=d3.scaleThreshold().domain([25,250,1000,5000]).range(DB.theme()==="light"?POPL:POPD);
+addEventListener("themechange",()=>{popc.range(DB.theme()==="light"?POPL:POPD);if(cur>=0)render(STEPS[cur].s,true)});
+const WD=d3.scaleThreshold().domain([5,10,20,35]).range(["#08519c","#3182bd","#6baed6","#bdd7e7","#eff3ff"]);
+function draw(){
+  svg.selectAll("*").remove();
+  L.base=svg.append("g");DB.basemap(L.base,proj,path,D.loc,W,+svg.attr("height"),"glow");
+  L.ras=svg.append("g");L.hex=svg.append("g");
+  L.hsel=L.hex.selectAll("path").data(D.hex).join("path").attr("d",h=>path({type:"Polygon",coordinates:[h.g]})).attr("stroke","#fff").attr("stroke-width",.4).attr("fill","#eee")
+    .on("pointermove",(e,h)=>tip(e,`<b>${h.z!=null?D.loc_names[h.z]:""}</b>${DB.fint(h.p)} ${T("residents","نسمة")}<br>${T("Suitability class","فئة الملاءمة")}: ${h.c>1?h.c:T("not suitable","غير ملائمة")}${h.i?` · ${T("index","المؤشر")} ${h.i}`:""}<br>${T("Flood-prone share","نسبة الأرض المعرّضة للفيضان")}: ${Math.round(h.f*100)}%<br>${T("Distance to the Nile","المسافة إلى النيل")}: ${h.d} ${T("km","كم")}`)).on("pointerleave",untip);
+  L.vec=svg.append("g");L.lab=svg.append("g");L.fac=svg.append("g");L.chart=svg.append("g");
+}
+const tipEl=document.getElementById("tip");
+function tip(e,h){tipEl.innerHTML=h;tipEl.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tipEl.style.left=x+"px";tipEl.style.top=(e.clientY+14)+"px"}
+function untip(){tipEl.style.opacity=0}
+function render(st,first){
+  const dur=first?0:700,hexv=st.view==="state"||st.view==="routes";
+  const F={pop:h=>popc(h.p),faint:()=>"#e9ecef",W:h=>WD(h.d),FS:h=>h.s?DB.SUIT[Math.max(0,Math.min(4,Math.round(h.s[1])-1))]:"#d9dde1",K:h=>h.k?DB.CONS[h.k-1][0]:"#e9ecef",S:h=>h.c>1?DB.SUIT[h.c-1]:"#d9dde1"};
+  L.hsel.transition().duration(dur).attr("fill",F[st.hex||"faint"]).attr("fill-opacity",st.hex&&st.hex!=="faint"?(st.dim?.45:.92):.55);
+  L.hex.transition().duration(dur).attr("opacity",hexv&&st.hex?(st.chart?.3:1):0);L.hex.style("pointer-events",hexv&&!st.chart?"auto":"none");
+  L.base.transition().duration(dur).attr("opacity",st.chart?.4:1);
+  drawRas(st);drawVec(st,dur);drawFac(st,dur);drawChart(st,dur);
+}
+function drawRas(st){L.ras.selectAll("*").remove();if(!st.ras||!CAT)return;const R=CAT.rasters.find(r=>r.id===st.ras);const [x0,y0]=proj([R.b[0],R.b[3]]),[x1,y1]=proj([R.b[2],R.b[1]]);
+  L.ras.append("image").attr("href","../data/"+R.src).attr("x",x0).attr("y",y0).attr("width",x1-x0).attr("height",y1-y0).attr("preserveAspectRatio","none").style("opacity",.9)}
+const VS={localities:{s:"#8a95a0",w:1,d:"4 3"},nile:{f:C.nile},drainage:{s:"#1b5fa8",wf:f=>[0,.7,1.2,1.9,2.8][f.properties.cls]},khor:{s:C.khor,w:2.2},corridors:{f:"#64b5f6",o:.6},
+  nilelink:{s:"#0b5394",w:3,d:"7 5"},roads:{s:"#c8892a",wf:f=>f.properties.class==="primary"?1.6:.9,o:.8},routes:{s:C.rec,w:3},access:{s:"#16212b",w:2.2},
+  candidates:{f:"none",s:"#16212b",w:1.2},core:{f:"none",s:C.RD,w:2.6},zones:{fk:"color",o:.9},pivots:{f:"#6aa84f",o:.55},iroads:{s:"#4d5257",w:1.6}};
+function drawVec(st,dur){const g=L.vec;g.selectAll("*").remove();L.lab.selectAll("*").remove();const G=g.append("g").attr("opacity",0);G.transition().duration(dur).attr("opacity",st.chart?.35:1);
+  (st.vec||[]).forEach(id=>{const J=VEC[id],s=VS[id];if(!J)return;if(id==="cities")return;
+    G.append("g").selectAll("path").data(J.features).join("path").attr("d",path).attr("fill",f=>s.fk?f.properties[s.fk]:(s.f||"none")).attr("fill-opacity",id==="zones"&&st.zfade?.35:(s.o||1))
+     .attr("stroke",s.s||(id==="zones"?"#fff":"none")).attr("stroke-width",s.wf||s.w||(id==="zones"?.8:0)).attr("stroke-dasharray",s.d||null).attr("stroke-linecap","round").attr("stroke-linejoin","round")
+     .on("pointermove",(e,f)=>{const p=f.properties;tip(e,id==="zones"?`<b>${p.name}</b>${p.area_ha} ha · ${T("phase","المرحلة")} ${p.phase}`:id==="routes"?`<b>${p.city}</b>${p.length_km} km · ${p.time_min} min`:id==="candidates"?`<b>${T("Region","المنطقة")} ${p.rank}</b>${p.area_km2} km² · ${T("index","المؤشر")} ${(+p.mean_index).toFixed(2)}`:id==="drainage"?`<b>${p.class}</b>${DB.fint(p.upstream_km2)} km²`:`<b>${p.name||p.city||""}</b>`)}).on("pointerleave",untip)});
+  const lab=(x,y,t,o)=>L.lab.append("text").attr("x",x).attr("y",y).attr("text-anchor",(o&&o.a)||"middle").style("font",(o&&o.f)||"700 12px var(--sans)").attr("fill",(o&&o.c)||C.ink).attr("paint-order","stroke").attr("stroke","#fff").attr("stroke-width",3.5).attr("stroke-linejoin","round").text(t);
+  if(st.zlab&&VEC.zones){let fn=0;VEC.zones.features.forEach(f=>{const z=f.properties.zone;if(["admin","vet","water","logistics"].includes(z))return;const [x,y]=path.centroid(f);const n=z==="farms"?(++fn):"";lab(x,y+4,T(ZL[z][0],ZL[z][1])+(n?" "+n:""),{f:"700 11px var(--sans)"})})}
+  if((st.vec||[]).includes("cities"))D.cities.forEach(c=>{const [x,y]=proj(c.xy);L.lab.append("circle").attr("cx",x).attr("cy",y).attr("r",5).attr("fill",C.ink).attr("stroke","#fff").attr("stroke-width",1.5);
+    const o={Omdurman:[-9,-4,"end"],"Khartoum Bahri":[9,-6,"start"],Khartoum:[9,14,"start"]}[c.n]||[9,4,"start"];lab(x+o[0],y+o[1],T(c.n,{Khartoum:"الخرطوم","Omdurman":"أم درمان","Khartoum Bahri":"الخرطوم بحري"}[c.n]),{a:o[2],f:"700 13px var(--sans)"})});
+  if(st.linklab&&VEC.nilelink){const f=VEC.nilelink.features[0];const [x,y]=path.centroid(f);lab(x+10,y-8,T("3.9 km to the White Nile","3.9 كم إلى النيل الأبيض"),{a:"start",f:"700 14px var(--sans)",c:"#0b5394"})}
+  if(st.view==="state"&&(st.vec||[]).includes("nile")&&!st.chart){[[32.44,15.36,"White Nile","النيل الأبيض"],[32.72,15.55,"Blue Nile","النيل الأزرق"],[32.62,16.05,"River Nile","نهر النيل"]].forEach(([lo,la,e,a])=>{const [x,y]=proj([lo,la]);lab(x,y,T(e,a),{f:"italic 600 12px var(--sans)",c:"#1b5fa8"})})}
+}
+function drawFac(st,dur){
+  const g=L.fac;g.selectAll("*").remove();const G=g.append("g").attr("opacity",0);G.transition().duration(dur).attr("opacity",st.chart?.3:1);const mob=W<=820;
+  if(st.regions)D.regions.forEach(r=>{const [x,y]=proj(r.xy);const s=G.append("g").attr("transform",`translate(${x},${y})`);s.append("circle").attr("r",mob?9:11).attr("fill","#fff").attr("stroke",r.fit?C.ink:"#9aa3ab").attr("stroke-width",r.fit?2.2:1);
+    s.append("text").attr("y",4.5).attr("text-anchor","middle").style("font","700 12px var(--sans)").style("fill","#111").text(r.rank);
+    s.on("pointermove",e=>tip(e,`<b>${T("Region","المنطقة")} ${r.rank}</b>${r.a} ${T("km²","كم²")} · ${T("index","المؤشر")} ${r.i}<br>${T("travel to nearest city","زمن الوصول لأقرب مدينة")}: ${r.tm} ${T("min","دقيقة")}<br>${T("distance to the Nile","المسافة إلى النيل")}: ${r.dn} ${T("km","كم")}<br>${r.fit?T("can hold the 5 × 4 km core","تستوعب نواة 5 × 4 كم"):T("too narrow for the core","أضيق من أن تستوعب النواة")}`)).on("pointerleave",untip)});
+  if(st.view==="state"||st.view==="routes"||st.view==="um"){const [x,y]=proj(D.core.xy);if(!st.regions||true)DB.star(G,x,y,{rec:1,area:mob?220:320,col:C.RD})}
+  if(st.rose){const [[x0,y0],[x1,y1]]=box;const R=56,cx=x1-R-10,cy=y1-R-24,mx=d3.max(D.wind.months);const RG=G.append("g").attr("transform",`translate(${cx},${cy})`);
+    RG.append("circle").attr("r",R+14).attr("fill","#fff").attr("opacity",.9);
+    D.wind.months.forEach((v,i)=>{const a=i*45*Math.PI/180;RG.append("path").attr("d",d3.arc()({innerRadius:3,outerRadius:3+(R-3)*Math.sqrt(v/mx),startAngle:a-.33,endAngle:a+.33})).attr("fill",v>30?C.OR:"#9aa6b1").attr("stroke","#fff")});
+    [["N",0],["E",90],["S",180],["W",270]].forEach(([t,a])=>{const r=(a-90)*Math.PI/180;RG.append("text").attr("x",Math.cos(r)*(R+6)).attr("y",Math.sin(r)*(R+6)+4).attr("text-anchor","middle").style("font","700 10px var(--sans)").attr("fill",C.ink).text(t)});
+    RG.append("text").attr("y",R+30).attr("text-anchor","middle").style("font","600 11px var(--sans)").attr("fill",C.ink2).text(T("Wind from, months 2015–2024","اتجاه هبوب الرياح، أشهر 2015–2024"))}
+}
+function drawChart(st,dur){
+  const g=L.chart;g.selectAll("*").remove();if(!st.chart)return;
+  const [[x0,y0],[x1,y1]]=box;const w=Math.min(620,x1-x0),h=Math.min(430,(y1-y0)*.74);const ox=x0+(x1-x0-w)/2,oy=y0+(y1-y0-h)/2;
+  const G=g.append("g").attr("transform",`translate(${ox},${oy})`).attr("opacity",0);G.transition().delay(dur*.4).duration(500).attr("opacity",1);
+  G.append("rect").attr("x",-28).attr("y",-44).attr("width",w+56).attr("height",h+96).attr("fill","#fff").attr("opacity",.94);
+  const lab=(x,y,t,a,o)=>G.append("text").attr("x",x).attr("y",y).attr("text-anchor",a||"start").style("font",(o&&o.f)||"13px var(--sans)").attr("fill",(o&&o.c)||C.ink2).text(t);
+  const title=t=>lab(AR?w:0,-16,t,AR?"end":"start",{c:C.ink,f:"600 14px var(--sans)"});
+  if(st.chart==="ahp"){
+    const it=D.ahp.w.map((w,i)=>({w,i}));const y=d3.scaleBand().domain(it.map(d=>d.i)).range([0,h]).padding(.22),x=d3.scaleLinear().domain([0,.22]).range([0,w-250]);const GC={env:C.GD,soc:C.OR,phy:"#9aa6b1"};
+    it.forEach(d=>{const yy=y(d.i),xx=AR?w-230-x(d.w):230,cr=DB.CRIT[d.i];
+      G.append("rect").attr("x",xx).attr("y",yy).attr("width",x(d.w)).attr("height",y.bandwidth()).attr("fill",GC[cr[3]]);
+      lab(AR?w-220:220,yy+y.bandwidth()/2+5,cr[0]+" "+T(cr[1],cr[2]),AR?"start":"end",{c:C.ink,f:"13px var(--sans)"});
+      lab(AR?xx-6:xx+x(d.w)+6,yy+y.bandwidth()/2+5,(d.w*100).toFixed(2)+"%",AR?"end":"start",{c:C.ink,f:"700 13px var(--sans)"})});
+    title(T("AHP weights of the eleven criteria · CR = ","أوزان المعايير الأحد عشر (AHP) · CR = ")+D.ahp.cr);
+    [["env",C.GD],["soc",C.OR],["phy","#9aa6b1"]].forEach(([k,c],i)=>{const lx=AR?w-i*200:i*200;G.append("rect").attr("x",AR?lx-12:lx).attr("y",h+18).attr("width",12).attr("height",10).attr("fill",c);lab(AR?lx-18:lx+18,h+28,T(...DB.GRPS[k]).split(" ")[0]+(k==="soc"?T(" and access",""):""),AR?"end":"start",{f:"12px var(--sans)"})});
+  }
+  if(st.chart==="rain"){
+    const R=D.rain,n=R.years.length;const x=d3.scaleBand().domain(R.years).range(AR?[w,40]:[40,w]).padding(.2),y=d3.scaleLinear().domain([0,32]).range([h-20,0]);
+    [0,10,20,30].forEach(v=>{G.append("line").attr("x1",40).attr("x2",w).attr("y1",y(v)).attr("y2",y(v)).attr("stroke","#333").attr("stroke-opacity",.15);lab(AR?w+6:34,y(v)+4,v,AR?"start":"end",{f:"11px var(--sans)"})});
+    R.years.forEach((yr,i)=>G.append("rect").attr("x",x(yr)).attr("y",y(R.max[i])).attr("width",x.bandwidth()).attr("height",y(0)-y(R.max[i])).attr("fill","#9ecae1"));
+    [[10,"#4292c6"],[25,"#1b5fa8"],[100,"#0b3c78"]].forEach(([rp,c])=>{const v=R.gumbel[rp];G.append("line").attr("x1",40).attr("x2",w).attr("y1",y(v)).attr("y2",y(v)).attr("stroke",c).attr("stroke-width",2).attr("stroke-dasharray","6 4");
+      lab(AR?44:w-4,y(v)-5,T(rp+"-yr  "+v+" mm",rp+" عامًا  "+v+" مم"),AR?"start":"end",{c,f:"700 12px var(--sans)"})});
+    [1981,1990,2000,2010,2020].forEach(yr=>lab(x(yr)+x.bandwidth()/2,h-4,yr,"middle",{f:"11px var(--sans)"}));
+    title(T("Annual maximum daily rainfall over the core, CHIRPS 1981–2024 (mm)","أقصى هطول يومي سنوي فوق النواة، CHIRPS 1981–2024 (مم)"));
+  }
+  if(st.chart==="sens"){
+    const x=d3.scaleLinear().domain([4.09,4.165]).range(AR?[w-40,230]:[230,w-40]);const y=d3.scaleBand().domain(d3.range(11)).range([0,h-40]).padding(.3);
+    [4.10,4.12,4.14,4.16].forEach(v=>{G.append("line").attr("x1",x(v)).attr("x2",x(v)).attr("y1",0).attr("y2",h-40).attr("stroke","#333").attr("stroke-opacity",.15);lab(x(v),h-24,v.toFixed(2),"middle",{f:"11px var(--sans)"})});
+    D.sens.forEach(([lo,hi],i)=>{const yy=y(i)+y.bandwidth()/2,cr=DB.CRIT[i];G.append("line").attr("x1",x(lo)).attr("x2",x(hi)).attr("y1",yy).attr("y2",yy).attr("stroke","#9aa6b1").attr("stroke-width",2);
+      G.append("circle").attr("cx",x(lo)).attr("cy",yy).attr("r",5).attr("fill",C.RD);G.append("circle").attr("cx",x(hi)).attr("cy",yy).attr("r",5).attr("fill",C.GD);
+      lab(AR?w-220:220,yy+4,cr[0]+" "+T(cr[1],cr[2]),AR?"start":"end",{c:C.ink,f:"12px var(--sans)"})});
+    G.append("line").attr("x1",x(4.10)).attr("x2",x(4.10)).attr("y1",-6).attr("y2",h-40).attr("stroke",C.ink).attr("stroke-width",1.5).attr("stroke-dasharray","4 3");
+    lab(x(4.10),h-6,T("selected core 4.10 · Earth Engine 4.09","النواة المختارة 4.10 · Earth Engine 4.09"),"middle",{c:C.ink,f:"600 12px var(--sans)"});
+    title(T("Mean index of the best core: weight −20% (red) and +20% (green)","متوسط مؤشر أفضل نواة: الوزن −20% (أحمر) و+20% (أخضر)"));
+  }
+}
+
+/* ---------- text and key ---------- */
+function go(i,first){
+  i=Math.max(0,Math.min(STEPS.length-1,i));if(i===cur&&!first)return;cur=i;const st=STEPS[i],ch=chOf(i);
+  document.getElementById("kick").innerHTML=`<i style="background:${ch.c}"></i>${T(ch.en,ch.ar)} · ${st.k[AR?1:0]}`;
+  document.getElementById("title").textContent=st.t[AR?1:0];
+  document.getElementById("body").innerHTML=fillText(st.b[AR?1:0]);
+  document.getElementById("ends").innerHTML=st.ends?`<a class="p" href="../web/${AR?"?lang=ar":""}">${T("Explore the map","الخريطة التفاعلية")} <span class="arr">→</span></a><a href="../paper/${AR?"?lang=ar":""}">${T("Read the paper","اطّلع على الورقة البحثية")}</a><a href="../data/${AR?"?lang=ar":""}">${T("Data and code","البيانات والشيفرة المصدرية")}</a>`:"";
+  const keys=st.key();document.getElementById("key").innerHTML=keys.map((r,k)=>`<div class="row" style="animation-delay:${k*70}ms"><i class="sw" style="background:${r.c}"></i><div class="lab"><b><span dir="auto" style="unicode-bidi:isolate">${r.b}</span></b>${r.l}</div></div>`).join("")+(st.note?`<div class="note">${st.note[AR?1:0]}</div>`:"");
+  prog.querySelectorAll("button").forEach(b=>{const k=+b.dataset.i;b.className=k<i?"done":k===i?"on":"";b.setAttribute("aria-current",k===i?"step":"false")});
+  document.getElementById("prev").disabled=i===0;document.getElementById("nextl").textContent=i===STEPS.length-1?T("Open the map","افتح الخريطة"):T("Next","التالي");
+  history.replaceState(null,"","#step-"+(i+1));
+  if(innerWidth<=820||st.s.view!==view||first){view=st.s.view;layout(view);draw();render(st.s,true)}else render(st.s,false);
+}
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>{if(cur===STEPS.length-1)location.href="../web/"+(AR?"?lang=ar":"");else go(cur+1)};
+addEventListener("keydown",e=>{const f=AR?"ArrowLeft":"ArrowRight",b=AR?"ArrowRight":"ArrowLeft";if(e.key===f||e.key===" "&&e.target===document.body){e.preventDefault();go(cur+1)}else if(e.key===b)go(cur-1);else if(e.key==="Escape")location.href="../"});
+let tx0=null;addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
+addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>60){(dx<0)!==AR?go(cur+1):go(cur-1)}tx0=null},{passive:true});
+const VL=["localities","nile","drainage","khor","corridors","nilelink","roads","routes","access","candidates","core","zones","pivots","iroads"];
+Promise.all([DB.load("../"),fetch("../data/layers/layers.json").then(r=>r.json())].concat(VL.map(id=>fetch(`../data/layers/${id}.geojson`).then(r=>r.json())))).then(([d,cat,...vs])=>{D=d;K=D.kpi;CAT=cat;VL.forEach((id,i)=>VEC[id]=vs[i]);
+  DB.credit(d3.select("#osm"));d3.select("#osm").html(T("Data: Google Earth Engine catalogue · ","البيانات: فهرس Google Earth Engine · ")+d3.select("#osm").html());svg=d3.select("#vis");
+  const m=/step-(\d+)/.exec(location.hash);go(m?+m[1]-1:0,true);
+  document.getElementById("load").classList.add("gone");
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{layout(view);draw();render(STEPS[cur].s,true)},150)});window.READY=1;
+});
+</script>
+</body>
+</html>

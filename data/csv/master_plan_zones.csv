@@ -1,0 +1,18 @@
+zone,name,phase,area_ha
+housing,Workers' housing and community services,1,120.0
+admin,"Administration, training and visitor centre",1,20.0
+logistics,Logistics hub and cold-chain dispatch,1,25.0
+green_buffer,Shelterbelt / green buffer,1,48.0
+factory,Milk processing plant and cold stores,1,40.0
+feed,"Feed mill, hay barns and silage",1,50.0
+vet,"Veterinary, AI centre and quarantine",1,15.0
+water,Water treatment and storage,1,15.0
+solar,Solar PV plant and substation,2,77.0
+farms,Dairy farm clusters 1,1,50.0
+farms,Dairy farm clusters 2,1,50.0
+farms,Dairy farm clusters 3,1,50.0
+farms,Dairy farm clusters 4,1,50.0
+farms,Dairy farm clusters 5,1,50.35
+farms,Dairy farm clusters 6,1,50.05
+manure,"Manure, biogas and compost",1,39.96
+lagoons,Wastewater treatment lagoons,1,40.0

@@ -1,0 +1,9 @@
+constraint,area_km2,share_pct
+Flood-prone land,7282.5,33.4
+Village buffer 1 km,2374.7,10.9
+Urban core buffer 3 km,1755.0,8.0
+Built-up land,941.4,4.3
+Nile riparian strip 1 km,531.0,2.4
+Water and wetland,186.9,0.9
+Slope above 8%,110.6,0.5
+Forest,16.1,0.1

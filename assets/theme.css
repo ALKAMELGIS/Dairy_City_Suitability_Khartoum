@@ -1,0 +1,43 @@
+/* Light / dark theme layer shared by every page. Dark is the default; the moon/sun button next to the language switch toggles it. */
+.thm{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid var(--line)!important;background:transparent;color:var(--ink);cursor:pointer;padding:0!important;transition:background .2s,transform .2s}
+.thm:hover{background:var(--card,#fff);transform:rotate(-12deg)}.thm svg{width:17px;height:17px}
+html{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark]:root,html[data-theme=dark]{--bg:#0b1116;--card:#121b22;--ink:#eef2f4;--ink2:#a6b5bf;--ink3:#6f808b;--line:#24333d;--blue:#3aa0ff}
+html[data-theme=light]{--card:#fff}
+body{transition:background-color .3s,color .3s}
+
+/* surfaces that were plain white */
+html[data-theme=dark] .ends a,html[data-theme=dark] #prev,html[data-theme=dark] .tip,html[data-theme=dark] .seg,html[data-theme=dark] .facts,
+html[data-theme=dark] .note,html[data-theme=dark] table,html[data-theme=dark] code,html[data-theme=dark] pre,html[data-theme=dark] footer code{background:var(--card);color:var(--ink)}
+html[data-theme=dark] .legend{background:rgba(18,27,34,.92)}
+html[data-theme=dark] .tip{box-shadow:0 8px 28px rgba(0,0,0,.5)}
+html[data-theme=dark] .body,html[data-theme=dark] .dek{color:#cfd9df}
+html[data-theme=dark] figure img{border-radius:10px}
+/* primary buttons: amber on dark */
+html[data-theme=dark] .ends a.p,html[data-theme=dark] #next{background:#f6a623;border-color:#f6a623;color:#14110a}
+html[data-theme=dark] .seg button.on{background:var(--ink);color:#0b1116}
+html[data-theme=dark] .prog button i{background:#2a3944}html[data-theme=dark] .prog button.done i{background:#6f808b}
+html[data-theme=dark] .osm{background:transparent}html[data-theme=dark] .osm a{color:var(--ink3)}
+html[data-theme=dark] .sig{color:var(--ink2)!important}
+
+/* SVG map styling written as attributes */
+html[data-theme=dark] svg path[stroke="#fff"]{stroke:#0b1116}
+html[data-theme=dark] svg text[stroke="#fff"]{stroke:#0b1116}
+html[data-theme=dark] svg text[fill="#16212b"]{fill:#eef2f4}
+html[data-theme=dark] svg rect[fill="#fff"]{fill:#121b22}
+html[data-theme=dark] svg [stroke="#333"]{stroke:#8b9aa5}
+html[data-theme=dark] svg text[fill="#333"],html[data-theme=dark] svg text[fill="#53606b"]{fill:#a6b5bf}
+html[data-theme=dark] svg path[fill="#ddd"],html[data-theme=dark] svg path[fill="#eee"],html[data-theme=dark] svg path[fill="#e4e7ea"],html[data-theme=dark] svg path[fill="#eef1f3"],
+html[data-theme=dark] svg path[fill="#e9ecef"],html[data-theme=dark] svg path[fill="#d9dde1"],
+html[data-theme=dark] svg path[fill="rgb(221, 221, 221)"],html[data-theme=dark] svg path[fill="rgb(238, 238, 238)"],html[data-theme=dark] svg path[fill="rgb(228, 231, 234)"],
+html[data-theme=dark] svg path[fill="rgb(238, 241, 243)"],html[data-theme=dark] svg path[fill="rgb(233, 236, 239)"],html[data-theme=dark] svg path[fill="rgb(217, 221, 225)"]{fill:#16212a}
+html[data-theme=dark] svg path[stroke="#1d2a2a"]{stroke:#5d7686}
+html[data-theme=dark] .sig .who b{color:var(--ink)!important}
+html[data-theme=dark] .sig .ic a{background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme=dark] .sig .ic a:hover{background:#0A66C2!important;color:#fff!important}
+html[data-theme=dark] svg path[fill="#eceff1"]{fill:#0b1116}
+html[data-theme=dark] svg path[fill="#fff"][fill-opacity]{fill:#0b1116}
+html[data-theme=dark] svg path[fill="#e7eaed"],html[data-theme=dark] svg path[fill="#eef0f2"]{fill:#16212a}
+html[data-theme=dark] .load{background:var(--bg)}
+html[data-theme=dark] .kick,html[data-theme=dark] .sub,html[data-theme=dark] .lab{color:var(--ink2)}

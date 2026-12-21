@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "core",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Dairy City core site", "area_ha": 2000.0, "mean_index": 4.1016056186579659, "locality": "Um Badda" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 32.35059305099611, 15.206321875939727 ], [ 32.397143603022734, 15.206451449685893 ], [ 32.397040683644754, 15.242613633632267 ], [ 32.350482185841223, 15.242483737290373 ], [ 32.35059305099611, 15.206321875939727 ] ] ] } }
+]
+}

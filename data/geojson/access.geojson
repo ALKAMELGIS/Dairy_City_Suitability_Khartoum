@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "access",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Access road (gate to main road)", "length_km": 5.7446038925935659 }, "geometry": { "type": "LineString", "coordinates": [ [ 32.397088317891843, 15.225888638085069 ], [ 32.43246441494793, 15.264845095362332 ] ] } }
+]
+}

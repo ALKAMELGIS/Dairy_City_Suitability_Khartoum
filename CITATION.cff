@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these data or code, please cite them as below."
+title: "Siting a Dairy Production City: A GIS-Based Multi-Criteria Spatial Suitability Assessment in Khartoum State, Sudan (data, code and interactive map)"
+authors:
+  - family-names: Alkamel
+    given-names: Mohamed A.
+    email: Alkamelgis@gmail.com
+    orcid: "https://orcid.org/0009-0006-9050-8714"
+    affiliation: Senior GIS Specialist, Khartoum, Sudan
+  - family-names: Hmza
+    given-names: Abdalgader Hmza Ibrahem
+    affiliation: Survey Engineer and GIS Specialist, Khartoum, Sudan
+  - family-names: Elhaj
+    given-names: Eiman Eisa Ahmed
+    affiliation: Assistant Professor, Khartoum, Sudan
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/ALKAMELGIS/Dairy_City_Suitability_Khartoum"
+url: "https://alkamelgis.github.io/Dairy_City_Suitability_Khartoum/"
+keywords: [site suitability, analytic hierarchy process, Google Earth Engine, dairy production, flood screening, water demand, Sustainable Development Goals, Khartoum, Sudan]

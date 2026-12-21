@@ -1,0 +1,53 @@
+Type,Layer,Geometry,Description,CRS
+"Vector / table (GDB, GPKG, SHP)",Study_Area,MultiPolygon,Khartoum State boundary (FAO GAUL 2015),EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Localities,MultiPolygon,Seven localities (FAO GAUL 2015 level 2),EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Nile_Water,MultiPolygon,Nile system from JRC Global Surface Water,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Main_Roads,MultiLineString,Primary to tertiary roads (GRIP4 Africa),EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Power_Lines,MultiLineString,"Predicted power grid (Arderne et al., 2020)",EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Cities,Point,"Centres of Khartoum, Omdurman and Khartoum Bahri",EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Candidate_Sites,MultiPolygon,Candidate regions >= 20 km2 with rank and mean index,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Dairy_City_Site,MultiPolygon,Selected 5 x 4 km core (Um Badda),EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Master_Plan_Zones,MultiPolygon,Revised master-plan zones (off the drainage corridors),EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Fodder_Pivots,MultiPolygon,50 ha centre pivots inside and outside the core,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Internal_Roads,MultiLineString,Internal road grid of the core,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Access_Road,MultiLineString,Access road from the main gate to the road network,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Main_Gate,Point,Main gate of the core,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Distribution_Routes,MultiLineString,Least-time routes to the three city centres,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Drainage_Corridors,MultiPolygon,Khor channels (MERIT upstream area >= 1 km2) buffered 60 m: no building,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Khor_Channels,MultiLineString,MERIT Hydro channels with upstream area >= 1 km2 (90 m),EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Drainage_Network_State,MultiLineString,"State drainage network, NASADEM 250 m, D8, catchments >= 25 km2",EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",CHIRPS_Core_Annual,Table,"CHIRPS annual total and annual maximum daily rainfall over the core, 1981-2024",EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Gumbel_Return_Levels,Table,Gumbel return levels of the annual maximum daily rainfall,EPSG:32636
+"Vector / table (GDB, GPKG, SHP)",Water_Demand,Table,Daily water demand of the dairy city by use (m3/day),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Buildable_Mask,Raster,1 = buildable after all constraints,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Constraint_Type,Raster,Code of the first constraint removing the cell,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Cropland_pct_10km,Raster,Cropland share within 10 km (%),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Dist_MainRoad_km,Raster,Distance (km),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Dist_Nile_km,Raster,Distance (km),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Dist_PowerLine_km,Raster,Distance (km),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Dist_UrbanCore_km,Raster,Distance (km),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Elevation_m,Raster,NASADEM elevation (m),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Flow_Accumulation_km2,Raster,"D8 flow accumulation, upstream area (km2), NASADEM 250 m",EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),HAND_m,Raster,MERIT Hydro height above nearest drainage (m),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Height_Above_Nile_m,Raster,Height above the Nile surface (m),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),LST_day_C,Raster,MODIS mean daytime LST 2019-2024 (deg C),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),LandCover_CGLS,Raster,Copernicus land cover 2019 (class code),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),MERIT_HAND_m_core90m,Raster,"MERIT Hydro HAND (m), 90 m around the core",EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),MERIT_UpstreamArea_km2_core90m,Raster,"MERIT Hydro upstream area (km2), 90 m around the core",EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),NightLights,Raster,Night-time lights,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Population_20km,Raster,Population within 20 km (WorldPop 2020),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_flood,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_fodder,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_heat,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_labour,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_landuse,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_market,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_power,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_road,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_slope,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_soil,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Score_water,Raster,Criterion score 1-5,EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Slope_pct,Raster,Slope (%),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Soil_Texture_USDA,Raster,USDA soil texture class (OpenLandMap),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Suitability_Class,Raster,Suitability class 1-5 (1 = constrained),EPSG:32636
+Raster (GeoTIFF; GDB raster after build_aprx.py),Suitability_Index,Raster,AHP weighted suitability index,EPSG:32636

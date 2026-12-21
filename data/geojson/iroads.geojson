@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "iroads",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "ring_road", "type": "Ring road", "length_km": 17.52 }, "geometry": { "type": "LineString", "coordinates": [ [ 32.351149995585239, 15.206865916766377 ], [ 32.396583450600673, 15.20699238546548 ], [ 32.396483526313688, 15.242069700276932 ], [ 32.351042548872321, 15.241942926170008 ], [ 32.351149995585239, 15.206865916766377 ] ] } },
+{ "type": "Feature", "properties": { "name": "spine_boulevard", "type": "Spine boulevard", "length_km": 4.88 }, "geometry": { "type": "LineString", "coordinates": [ [ 32.351092152814672, 15.225760505096142 ], [ 32.396529657446443, 15.225887138294061 ] ] } },
+{ "type": "Feature", "properties": { "name": "cross_road_1700", "type": "Cross road", "length_km": 3.88 }, "geometry": { "type": "LineString", "coordinates": [ [ 32.366418568322523, 15.206909442176359 ], [ 32.366313649600926, 15.241986556688964 ] ] } },
+{ "type": "Feature", "properties": { "name": "cross_road_2850", "type": "Cross road", "length_km": 3.88 }, "geometry": { "type": "LineString", "coordinates": [ [ 32.377125218360398, 15.206939344948028 ], [ 32.377022072338256, 15.242016531672498 ] ] } }
+]
+}

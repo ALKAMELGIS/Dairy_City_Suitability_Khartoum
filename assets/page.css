@@ -1,0 +1,27 @@
+:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#f42f95;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:860px;margin:0 auto;padding:0 32px 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 10px;max-width:1240px;margin:0 auto;padding-inline:32px}
+header .brand{font:700 16px var(--sans);text-decoration:none;color:var(--ink)}
+header nav{display:flex;gap:20px;font:600 15px var(--sans)}header nav a{color:var(--ink2);text-decoration:none}header nav a.on{color:var(--ink)}
+header nav button{border:0;background:none;font:600 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
+.kick{font:600 14px var(--sans);color:var(--ink2);margin:28px 0 10px}
+h1{font:700 clamp(30px,3.6vw,44px)/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+html[lang=ar] h1{letter-spacing:0;line-height:1.35}
+h2{font:700 24px/1.2 var(--serif);margin:38px 0 12px}
+h3{font:700 18px var(--sans);margin:22px 0 6px}
+.by{color:var(--ink2);font-size:15px}
+.abs p{margin:0 0 12px}.abs b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+td a{font-weight:600}
+code,pre{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line)}
+code{padding:1px 5px;border:0}pre{padding:12px 14px;overflow:auto;direction:ltr;text-align:left}
+figure{margin:22px 0}figure img{width:100%;display:block;background:#fff}figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.note{background:#fff;border-inline-start:4px solid var(--rec);padding:12px 16px;font-size:15px}
+@media (max-width:560px){.wrap,header{padding-inline:16px}header nav{gap:12px;font-size:14px}}

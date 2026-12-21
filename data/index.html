@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siting a Dairy Production City · Data and code</title>
+<meta name="description" content="GIS layers, AHP workbook, rainfall and water tables, Earth Engine scripts, the Python engine and the ArcGIS Pro toolbox for the Khartoum State dairy-city siting study.">
+<meta name="theme-color" content="#eceff1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/page.css">
+<script src="../assets/dbs.js?v=5"></script><script>window.LANG=DB.lang()</script>
+</head>
+<body>
+<header><a class="brand" href="../" data-en="Dairy City · Khartoum" data-ar="مدينة الألبان · الخرطوم"></a>
+<nav><a href="../story/" data-en="Story" data-ar="العرض السردي"></a><a href="../web/" data-en="Map" data-ar="الخريطة"></a><a class="on" href="../data/" data-en="Data" data-ar="البيانات"></a><a href="../paper/" data-en="Paper" data-ar="الورقة البحثية"></a><button id="langb" type="button"></button></nav></header>
+<main class="wrap">
+<p class="kick" data-en="Open data · CC BY 4.0" data-ar="بيانات مفتوحة المصدر · CC BY 4.0"></p>
+<h1 data-en="Data and code" data-ar="البيانات والشيفرة المصدرية"></h1>
+<p data-en="Everything needed to check or re-run the analysis. All inputs come from the Google Earth Engine catalogue: NASADEM, CGIAR SRTM, MERIT Hydro, JRC Global Surface Water, CHIRPS, Copernicus CGLS-LC100, GHS-BUILT-S, MODIS LST, OpenLandMap soil, WorldPop, VIIRS night lights, ERA5-Land, GRIP roads and the global power-line dataset. Layers here are in WGS 84; the analysis grid is 250 m in UTM 36N (EPSG:32636)." data-ar="تتضمن هذه الصفحة جميع المدخلات والمخرجات اللازمة لمراجعة التحليل أو إعادة إنتاجه. وجميع المدخلات مستمدة من فهرس Google Earth Engine: NASADEM، وCGIAR SRTM، وMERIT Hydro، والمياه السطحية العالمية JRC، وأمطار CHIRPS، والغطاء الأرضي Copernicus CGLS-LC100، وGHS-BUILT-S، ودرجة حرارة سطح الأرض MODIS، وبيانات التربة OpenLandMap، وWorldPop، والإضاءة الليلية VIIRS، وERA5-Land، وطرق GRIP، وقاعدة بيانات خطوط الكهرباء العالمية. الطبقات معروضة بنظام WGS 84، وأُجري التحليل على شبكة بدقة 250 م بنظام UTM 36N ‏(EPSG:32636)."></p>
+<h2 data-en="Workbooks" data-ar="مصنفات البيانات"></h2>
+<table><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr>
+<tr><td><a href="AHP_Dairy_City_Khartoum.xlsx">AHP_Dairy_City_Khartoum.xlsx</a></td><td data-en="Importance scores, the bounded pairwise rule, the 11 × 11 comparison matrix, eigenvector weights, λmax, CI, CR and the group weights (live formulas)." data-ar="درجات الأهمية، وقاعدة المقارنة الزوجية محدودة النطاق، ومصفوفة المقارنة 11 × 11، والأوزان المشتقة من المتجه الذاتي، وقيم λmax وCI وCR، وأوزان المجموعات (بمعادلات قابلة لإعادة الحساب)."></td></tr>
+<tr><td><a href="Dairy_City_Tables.xlsx">Dairy_City_Tables.xlsx</a></td><td data-en="All result tables: criteria and scoring, constraints, suitability classes, candidate ranking, land budget, routes, environmental screening, wind." data-ar="جميع جداول النتائج: المعايير وقواعد التقييم، والقيود، وفئات الملاءمة، وترتيب المناطق المرشحة، وتوزيع استعمالات الأراضي، ومسارات التوزيع، والفحص البيئي، والرياح."></td></tr></table>
+<h2 data-en="Tables (CSV)" data-ar="الجداول (CSV)"></h2>
+<table id="csv"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr></table>
+<h2 data-en="GIS layers (GeoJSON, WGS 84)" data-ar="الطبقات الجغرافية (GeoJSON، WGS 84)"></h2>
+<table id="geo"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Contents" data-ar="المحتوى"></th></tr></table>
+<h2 data-en="Code, tools and database" data-ar="الشيفرة المصدرية والأدوات وقاعدة البيانات"></h2>
+<table id="code"><tr><th data-en="File" data-ar="الملف"></th><th data-en="Purpose" data-ar="الغرض"></th></tr></table>
+<h3 data-en="Run it" data-ar="التشغيل"></h3>
+<pre>pip install numpy scipy pandas geopandas rasterio pyproj shapely pillow earthengine-api
+python scripts/gee_download.py "GAUL:Sudan:Khartoum" raw &lt;ee_project&gt; 250   # inputs from Earth Engine
+python scripts/run_dairy_model.py raw run                                   # AHP, constraints, suitability, regions, core, plan
+python scripts/build_site_data.py run GIS_Database/Vector/Dairy_City_Khartoum.gpkg GIS_Database/Rasters   # data for this site</pre>
+<p class="note" data-en="Limits: the 250 m grid and MERIT Hydro at 90 m cannot resolve small rills; CHIRPS at 5.5 km smooths local storms; runoff peaks are indicative; WorldPop 2020 predates the displacement caused by the war. A topographic survey, a hydraulic study and an abstraction licence are needed before design." data-ar="حدود الدراسة: لا تستطيع الشبكة بدقة 250 م ولا نموذج MERIT Hydro بدقة 90 م تمثيلَ المسيلات الصغيرة؛ وتُلطِّف بيانات CHIRPS بدقتها البالغة 5.5 كم العواصفَ المحلية؛ وقيم ذروة الجريان استرشادية؛ كما تسبق بيانات WorldPop لعام 2020 موجاتِ النزوح التي أحدثتها الحرب. ويلزم إجراء مسح طبوغرافي ودراسة هيدروليكية والحصول على ترخيص سحب المياه قبل التصميم التفصيلي."></p>
+<div id="sig" style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line)"></div>
+</main>
+<script>
+const AR=LANG==="ar";document.querySelectorAll("[data-en]").forEach(e=>e.textContent=AR?e.dataset.ar:e.dataset.en);
+document.querySelectorAll("nav a,header .brand").forEach(a=>{if(AR)a.href+=(a.href.includes("?")?"&":"?")+"lang=ar"});
+DB.sig(document.getElementById("sig"));const b=document.getElementById("langb");b.textContent=AR?"English":"عربي";b.onclick=()=>DB.switchLang(LANG);
+const T=(e,a)=>AR?a:e;
+const rows=(id,base,list)=>document.getElementById(id).insertAdjacentHTML("beforeend",list.map(([f,e,a])=>`<tr><td><a href="${base}${f}">${f}</a></td><td>${T(e,a)}</td></tr>`).join(""));
+rows("csv","csv/",[["ahp_weights.csv","Eleven criteria with group and AHP weight","المعايير الأحد عشر مع المجموعة ووزن التحليل الهرمي"],["ahp_matrix.csv","11 × 11 pairwise comparison matrix","مصفوفة المقارنة الزوجية 11 × 11"],
+ ["constraints.csv","Area removed by each of the eight constraints","المساحة المستبعدة بكل قيد من القيود الثمانية"],["suitability_classes.csv","Area of each suitability class","مساحة كل فئة من فئات الملاءمة"],
+ ["candidate_regions.csv","Thirteen candidate regions: area, index, travel time, distances, core fit, final score","المناطق المرشحة الثلاث عشرة: المساحة، والمؤشر، وزمن الوصول، والمسافات، واستيعاب النواة، والدرجة النهائية"],
+ ["chirps_core_annual.csv","CHIRPS annual maximum daily and annual rainfall over the core, 1981–2024","أقصى هطول يومي والأمطار السنوية فوق النواة من CHIRPS، 1981–2024"],["gumbel_return_levels.csv","Gumbel design storms, 2–100 years","العواصف التصميمية وفق توزيع Gumbel، 2–100 عام"],
+ ["water_demand.csv","Daily water demand by use","الطلب اليومي على المياه حسب الاستخدام"],["wind_sectors.csv","ERA5-Land monthly wind direction, 2015–2024","اتجاه الرياح الشهري من ERA5-Land، 2015–2024"],
+ ["routes.csv","Distribution routes to the three cities","مسارات التوزيع إلى المدن الثلاث"],["master_plan_zones.csv","Master-plan zones, phases and areas","استعمالات المخطط العام ومراحلها ومساحاتها"],
+ ["Data_Dictionary.csv","Every field of every layer and table","وصف جميع حقول الطبقات والجداول"],["Data_Sources_and_Licences.csv","Datasets, providers and licences","مصادر البيانات والجهات المنتجة والتراخيص"]]);
+rows("geo","geojson/",[["state.geojson","Khartoum State boundary","حدود ولاية الخرطوم"],["localities.geojson","Seven localities","المحليات السبع"],["nile.geojson","Nile system (JRC surface water)","منظومة النيل (المياه السطحية JRC)"],
+ ["drainage.geojson","State drainage network ≥ 25 km² (D8 on NASADEM), 470 segments","شبكة التصريف في الولاية ≥ 25 كم² (D8 على NASADEM)، 470 مقطعًا"],["khor.geojson","Khor channels around the core (MERIT Hydro)","مجاري الخيران حول النواة (MERIT Hydro)"],
+ ["corridors.geojson","Drainage corridors kept free of buildings, 154 ha","ممرات التصريف الخالية من البناء، 154 هكتارًا"],["nilelink.geojson","Shortest link from the core to the White Nile","أقصر وصلة من النواة إلى النيل الأبيض"],
+ ["candidates.geojson","Thirteen candidate regions","المناطق المرشحة الثلاث عشرة"],["core.geojson","Selected 5 × 4 km core","النواة المختارة 5 × 4 كم"],["zones.geojson","Master-plan zones","استعمالات المخطط العام"],
+ ["pivots.geojson","Forty fodder pivots","أربعون محورًا لري الأعلاف"],["iroads.geojson","Internal roads","الطرق الداخلية"],["access.geojson","Access road","طريق الوصول"],["gate.geojson","Main gate","البوابة الرئيسية"],
+ ["routes.geojson","Distribution routes","مسارات التوزيع"],["roads.geojson","Primary and secondary roads (GRIP)","الطرق الرئيسية والثانوية (GRIP)"],["power.geojson","Power lines","خطوط الكهرباء"],["cities.geojson","City centres","مراكز المدن"]]);
+rows("code","../",[["downloads/GIS_Database.zip","GeoPackage (17 layers, EPSG:32636), File Geodatabase and 32 GeoTIFF rasters at 250 m","حزمة GeoPackage ‏(17 طبقة، EPSG:32636)، وقاعدة بيانات File Geodatabase، و32 طبقة شبكية GeoTIFF بدقة 250 م"],
+ ["downloads/GEE_Code.zip","Google Earth Engine scripts (suitability and hydrology), the Python downloader and the AHP notebook","شيفرات Google Earth Engine (الملاءمة والهيدرولوجيا)، وأداة التنزيل بلغة Python، ودفتر التحليل الهرمي"],
+ ["downloads/ArcGIS_Pro_Toolbox.zip","ArcGIS Pro toolbox DairyCity.pyt (5 tools, including hydrological screening and project builder)","صندوق أدوات ArcGIS Pro ‏DairyCity.pyt (5 أدوات، منها الفحص الهيدرولوجي وبناء المشروع)"],
+ ["downloads/Protocol_Dairy_City_Siting.md","Step-by-step protocol of the study","البروتوكول التفصيلي للدراسة خطوةً بخطوة"],
+ ["scripts/dairy_core.py","Python engine: scoring, AHP, constraints, suitability, regions, core, master plan, routes","المحرك البرمجي بلغة Python: التقييم، والتحليل الهرمي، والقيود، والملاءمة، والمناطق، والنواة، والمخطط العام، والمسارات"],
+ ["scripts/run_dairy_model.py","Runs the full model from the downloaded inputs","يُشغِّل النموذج كاملًا انطلاقًا من المدخلات المُنزَّلة"],["scripts/build_site_data.py","Builds data/dairy.json and the map layers for this site","يُنشئ الملف data/dairy.json وطبقات الخريطة لهذا الموقع"]]);
+</script>
+</body>
+</html>

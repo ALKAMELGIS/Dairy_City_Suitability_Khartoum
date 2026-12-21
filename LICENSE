@@ -1,0 +1,17 @@
+MIT License (code) · CC BY 4.0 (data, maps and text)
+
+Copyright (c) 2026 Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman Eisa Ahmed Elhaj
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the code in this repository
+(the scripts, the ArcGIS Pro toolbox and the web pages), to deal in it without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, and to
+permit persons to whom it is furnished to do so, subject to the following condition: the above copyright notice
+and this permission notice shall be included in all copies or substantial portions of the code.
+
+THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE CODE.
+
+The data, maps, figures and text are licensed under Creative Commons Attribution 4.0 International
+(https://creativecommons.org/licenses/by/4.0/). Input datasets keep the licences of their providers
+(see data/csv/Data_Sources_and_Licences.csv).

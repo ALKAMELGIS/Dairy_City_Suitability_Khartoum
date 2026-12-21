@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "nilelink",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Shortest link to the White Nile", "length_km": 3.9 }, "geometry": { "type": "LineString", "coordinates": [ [ 32.397143603022734, 15.206451449685893 ], [ 32.430926361097136, 15.194108514683844 ] ] } }
+]
+}
