@@ -29,25 +29,35 @@ a{color:inherit}
 .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
 html[dir=rtl] .veil{background:linear-gradient(270deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
 header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 56px;z-index:4}
-header .brand{font:600 16px var(--serif);font-style:italic;letter-spacing:0;text-decoration:none}
+header .brand{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--serif);font-style:italic;letter-spacing:0;text-decoration:none}
 html[lang=ar] header .brand{font-style:normal}
+.bic{width:28px;height:28px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:linear-gradient(165deg,rgba(255,255,255,.2),var(--glow) 140%),var(--glass);border:1px solid rgba(140,106,31,.4);backdrop-filter:blur(10px)}
+.bic svg{width:16px;height:16px;color:var(--amber)}
+.crest{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.cic{width:46px;height:46px;border-radius:50%;flex:none;display:inline-grid;place-items:center;background:linear-gradient(165deg,rgba(255,255,255,.2),var(--glow) 140%),var(--glass);border:1px solid rgba(140,106,31,.42);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 10px 24px -14px var(--glow)}
+.cic svg{width:25px;height:25px;color:var(--amber)}
+.ctxt{display:flex;flex-direction:column;gap:3px;line-height:1.1}
+.ctxt b{font:600 17px var(--serif);font-style:italic;color:var(--ink);letter-spacing:0}
+.ctxt small{font:500 10.5px var(--sans);letter-spacing:.08em;color:var(--ink3)}
+html[lang=ar] .ctxt b{font-style:normal}
+html[lang=ar] .ctxt small{letter-spacing:0}
 header nav{display:flex;gap:26px;align-items:center;font:500 15px var(--sans)}
 header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
 header nav #langb{border:0;background:none;font:500 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
-.mtog{position:absolute;top:86px;inset-inline-end:56px;z-index:4;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:620px}
-.mtog button{background:var(--glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:999px;font:500 13px var(--sans);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.mtog{position:absolute;top:86px;inset-inline-end:56px;inset-inline-start:calc(56px + min(560px,44vw) + 36px);z-index:4;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.mtog button{background:var(--glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);color:var(--ink2);padding:6.5px 12px;border-radius:999px;font:500 12px var(--sans);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
 .mtog button:hover{border-color:var(--ink3)}
 .mtog button.on{color:var(--ink);background:linear-gradient(165deg,rgba(255,255,255,.3),var(--glow) 140%),var(--glass);border-color:var(--amber)}
-.copy{position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-52%);width:min(580px,45vw);z-index:3}
+.copy{position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-52%);width:min(560px,44vw);z-index:3}
 .eyebrow{display:inline-flex;gap:10px;align-items:center;font:500 15px var(--sans);letter-spacing:.01em;color:var(--ink2);margin:0}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--amber);flex:none}
 html[lang=ar] .eyebrow{font-size:15px}
-h1{font:700 clamp(36px,4.2vw,58px)/1.04 var(--serif);letter-spacing:-.02em;margin:18px 0 0}
-h1 small{display:block;font:600 clamp(18px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.005em;color:var(--ink);margin-top:14px}
+h1{font:700 clamp(28px,3.4vw,46px)/1.08 var(--serif);letter-spacing:-.015em;margin:16px 0 0}
+h1 small{display:block;font:600 clamp(15px,1.3vw,18px)/1.35 var(--serif);letter-spacing:-.005em;color:var(--ink2);margin-top:12px}
 html[lang=ar] h1{letter-spacing:0;line-height:1.3}
 h1 em{font-style:italic;font-weight:500;color:var(--ink);background-image:linear-gradient(var(--amber),var(--amber));background-repeat:no-repeat;background-size:100% 2px;background-position:0 94%}
-.dek{color:var(--ink2);font-size:18px;margin:22px 0 0;max-width:500px}.dek b{color:var(--ink)}
-.by{font-size:14px;color:var(--ink3);margin:14px 0 0}
+.dek{color:var(--ink2);font-size:15.5px;line-height:1.55;margin:18px 0 0;max-width:480px}.dek b{color:var(--ink)}
+.by{font-size:12.5px;color:var(--ink3);margin:12px 0 0}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .cta a{position:relative;padding:16px 26px;border-radius:13px;text-decoration:none;font:600 15.5px var(--sans);letter-spacing:.01em;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease,background-color .35s ease}
 .cta a::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.5}
@@ -147,9 +157,10 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font
 </head>
 <body>
 <section class="top" id="top"><svg id="mini" role="img" aria-label="Map of Khartoum State"></svg><div class="veil"></div>
-<header><a class="brand" href="./" id="brand"></a><nav><a class="h" href="story/" id="nStory"></a><a class="h" href="web/" id="nMap"></a><a class="h" href="data/" id="nData"></a><a class="h" href="paper/" id="nPaper"></a><button id="langb" type="button"></button></nav></header>
+<header><a class="brand" href="./" id="brand"><span class="bic" id="bIcon"></span><span id="bText"></span></a><nav><a class="h" href="story/" id="nStory"></a><a class="h" href="web/" id="nMap"></a><a class="h" href="data/" id="nData"></a><a class="h" href="paper/" id="nPaper"></a><button id="langb" type="button"></button></nav></header>
 <div class="mtog" id="mtog"></div>
-<div class="copy"><p class="eyebrow"><span id="kick"></span></p>
+<div class="copy"><div class="crest" id="crest"><span class="cic" id="cIcon"></span><span class="ctxt"><b id="cTitle"></b><small id="cSub"></small></span></div>
+<p class="eyebrow"><span id="kick"></span></p>
 <h1 id="h1"></h1><p class="dek" id="dek"></p><p class="by" id="by"></p>
 <div class="cta"><a class="p" href="story/" id="bStory"></a><a class="s" href="web/" id="bMap"></a></div>
 <p class="dteaser"><a href="#dtwin" id="dTeaser"></a></p></div>
@@ -169,7 +180,11 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 48px;font
 <script>
 const AR=LANG==="ar",T=(e,a)=>AR?a:e,C=DB.C,q=s=>document.querySelector(s),L=AR?"?lang=ar":"";
 q("#langb").textContent=AR?"English":"عربي";q("#langb").onclick=()=>DB.switchLang(LANG);
-q("#brand").textContent=T("Dairy City · Khartoum","مدينة الألبان · الخرطوم");
+const COWICON='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M12 14c-3-2-5-6-3-9 3 1 5 3 6 6"/><path d="M28 14c3-2 5-6 3-9-3 1-5 3-6 6"/><path d="M11 16c0-5 4-9 9-9s9 4 9 9c0 7-4 12-9 12s-9-5-9-12z"/><circle cx="16.3" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="23.7" cy="15" r="1" fill="currentColor" stroke="none"/><path d="M16.2 21.6c1 1.3 2.5 1.9 3.8 1.9s2.8-.6 3.8-1.9"/><ellipse cx="20" cy="24.3" rx="4.6" ry="2.7"/><circle cx="18.2" cy="24.3" r=".55" fill="currentColor" stroke="none"/><circle cx="21.8" cy="24.3" r=".55" fill="currentColor" stroke="none"/></svg>';
+q("#bIcon").innerHTML=COWICON;q("#cIcon").innerHTML=COWICON;
+q("#bText").textContent=T("Dairy City · Khartoum","مدينة الألبان · الخرطوم");
+q("#cTitle").textContent=T("Dairy Production City","مدينة إنتاج الألبان");
+q("#cSub").textContent=T("Smart & Sustainable Agriculture","زراعة ذكية ومستدامة");
 [["#nStory","Story","العرض السردي","story/"],["#nMap","Map","الخريطة","web/"],["#nData","Data","البيانات","data/"],["#nPaper","Paper","الورقة البحثية","paper/"]].forEach(([s,e,a,h])=>{q(s).textContent=T(e,a);q(s).href=h+L});
 q("#kick").textContent=T("Khartoum State · Sudan · SDG 2 and SDG 6","ولاية الخرطوم · السودان · الهدفان 2 و6 من أهداف التنمية المستدامة");
 q("#h1").innerHTML=T("Siting a <em>Dairy Production City:</em><small>A GIS-Based Multi-Criteria Spatial Suitability Assessment in Khartoum State, Sudan</small>",
