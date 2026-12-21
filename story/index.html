@@ -16,7 +16,7 @@
 <style>
 /* VOICE a guided read: one finding per step, numbers from the paper
    PICTURE Khartoum State: 5.8 km² hexagons coloured on the suitability ramp (red → green), the Nile in blue, the selected core as a vermilion star */
-:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;
+:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;--amber:#8c6a1f;--glow:rgba(140,106,31,.2);
   --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
 html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
 html,body{height:100%}
@@ -39,8 +39,10 @@ html[lang=ar] h1{letter-spacing:0;line-height:1.4}
 html[lang=ar] .body{line-height:1.85}
 .body b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
 .ends{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 16px/1 var(--sans);padding:13px 16px;background:#fff;color:var(--ink);border:1px solid var(--line)}
-.ends a.p{background:var(--ink);border-color:var(--ink);color:#fff}
+.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 16px/1 var(--sans);padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border:1px solid var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease}
+.ends a:hover{transform:translateY(-2px);border-color:var(--ink3)}
+.ends a.p{background:linear-gradient(165deg,rgba(255,255,255,.65),var(--glow) 130%),rgba(255,255,255,.4);border-color:rgba(140,106,31,.4);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 28px -18px var(--glow)}
+.ends a.p:hover{border-color:var(--amber);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 34px -16px var(--glow)}
 .key{position:fixed;z-index:3;inset-inline-end:56px;top:150px;width:250px}
 .key .row{display:flex;gap:12px;margin:0 0 6px;opacity:0;transform:translateY(6px);animation:in .45s forwards}
 .key .sw{width:12px;flex:none;align-self:stretch;min-height:34px}
@@ -49,9 +51,11 @@ html[lang=ar] .body{line-height:1.85}
 .key .note{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.4}
 @keyframes in{to{opacity:1;transform:none}}
 .nav{position:fixed;inset-inline-start:32px;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
-.nav button{height:46px;border:0;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px}
-#prev{width:46px;justify-content:center;background:#fff;color:var(--ink)}#prev:disabled{opacity:.5;cursor:default}
-#next{background:var(--ink);color:#fff;padding:0 18px}
+.nav button{height:46px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease}
+.nav button:hover{transform:translateY(-2px)}
+#prev{width:46px;justify-content:center;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}#prev:disabled{opacity:.5;cursor:default;transform:none}
+#next{background:linear-gradient(165deg,rgba(255,255,255,.65),var(--glow) 130%),rgba(255,255,255,.4);border-color:rgba(140,106,31,.4);color:var(--ink);padding:0 20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 28px -18px var(--glow)}
+#next:hover{border-color:var(--amber)}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .credit{position:fixed;inset-inline-start:32px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;margin:0}

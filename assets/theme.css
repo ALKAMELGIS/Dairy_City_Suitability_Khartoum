@@ -14,8 +14,10 @@ html[data-theme=dark] .legend{background:rgba(18,27,34,.92)}
 html[data-theme=dark] .tip{box-shadow:0 8px 28px rgba(0,0,0,.5)}
 html[data-theme=dark] .body,html[data-theme=dark] .dek{color:#cfd9df}
 html[data-theme=dark] figure img{border-radius:10px}
-/* primary buttons: amber on dark */
-html[data-theme=dark] .ends a.p,html[data-theme=dark] #next{background:#f6a623;border-color:#f6a623;color:#14110a}
+/* primary buttons: brass glass on dark */
+html[data-theme=dark] .ends a{background:rgba(255,255,255,.05);border-color:var(--line)}
+html[data-theme=dark] .ends a.p,html[data-theme=dark] #next{background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(216,180,113,.22) 130%),rgba(255,255,255,.04);border-color:rgba(216,180,113,.35);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 14px 28px -18px rgba(0,0,0,.5)}
+html[data-theme=dark] #prev{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink)}
 html[data-theme=dark] .seg button.on{background:var(--ink);color:#0b1116}
 html[data-theme=dark] .prog button i{background:#2a3944}html[data-theme=dark] .prog button.done i{background:#6f808b}
 html[data-theme=dark] .osm{background:transparent}html[data-theme=dark] .osm a{color:var(--ink3)}

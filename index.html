@@ -11,14 +11,14 @@
 <meta property="og:description" content="Only 12% of Khartoum State is highly suitable for a dairy city. The selected 5 × 4 km core in Um Badda lies 3.9 km from the White Nile, keeps its khors open and reaches all three cities within 55 min.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="assets/dbs.js?v=5"></script>
 <script>window.LANG=DB.lang()</script>
 <style>
-:root{--bg:#f4f6f8;--bgr:244,246,248;--card:#fff;--glass:rgba(255,255,255,.78);--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#dde3e8;--amber:#e08e0b;--btn:#f6a623;--hex0:#e6eaee;--hex1:#cfd5da;
+:root{--bg:#f2ede2;--bgr:242,237,226;--card:#fffcf6;--glass:rgba(255,252,246,.66);--ink:#1c1912;--ink2:#5c5748;--ink3:#948d79;--line:#ddd3bd;--amber:#8c6a1f;--btn:#8c6a1f;--glow:rgba(140,106,31,.22);--hex0:#e8e2d2;--hex1:#d3c8ae;
   --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
-html[data-theme=dark]{--bg:#0b1116;--bgr:11,17,22;--card:#121b22;--glass:rgba(18,27,34,.82);--ink:#eef2f4;--ink2:#a6b5bf;--ink3:#6f808b;--line:#22313b;--amber:#f6a623;--hex0:#141d24;--hex1:#243039}
+html[data-theme=dark]{--bg:#0a0d11;--bgr:10,13,17;--card:#141a20;--glass:rgba(19,24,30,.6);--ink:#f0ece1;--ink2:#aca68f;--ink3:#6e6a5a;--line:#262d33;--amber:#d8b471;--btn:#d8b471;--glow:rgba(216,180,113,.24);--hex0:#151a20;--hex1:#242b32}
 html[lang=ar]{--serif:"Noto Naskh Arabic","Fraunces",serif;--sans:"IBM Plex Sans Arabic","Inter",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -29,40 +29,50 @@ a{color:inherit}
 .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
 html[dir=rtl] .veil{background:linear-gradient(270deg,rgba(var(--bgr),.97) 0%,rgba(var(--bgr),.75) 36%,rgba(var(--bgr),0) 58%),linear-gradient(0deg,rgba(var(--bgr),1) 0%,rgba(var(--bgr),0) 22%)}
 header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 56px;z-index:4}
-header .brand{font:700 15px var(--sans);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
-html[lang=ar] header .brand{letter-spacing:0}
+header .brand{font:600 16px var(--serif);font-style:italic;letter-spacing:0;text-decoration:none}
+html[lang=ar] header .brand{font-style:normal}
 header nav{display:flex;gap:26px;align-items:center;font:500 15px var(--sans)}
 header nav a{color:var(--ink2);text-decoration:none}header nav a:hover{color:var(--ink)}
 header nav #langb{border:0;background:none;font:500 15px var(--sans);color:var(--ink2);cursor:pointer;padding:0}
 .mtog{position:absolute;top:86px;inset-inline-end:56px;z-index:4;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:620px}
-.mtog button{background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:999px;font:600 13px var(--sans);cursor:pointer}
-.mtog button.on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.mtog button{background:var(--glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--line);color:var(--ink2);padding:8px 14px;border-radius:999px;font:500 13px var(--sans);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.mtog button:hover{border-color:var(--ink3)}
+.mtog button.on{color:var(--ink);background:linear-gradient(165deg,rgba(255,255,255,.3),var(--glow) 140%),var(--glass);border-color:var(--amber)}
 .copy{position:absolute;inset-inline-start:56px;top:50%;transform:translateY(-52%);width:min(580px,45vw);z-index:3}
-.eyebrow{display:inline-flex;gap:10px;align-items:center;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0}
-html[lang=ar] .eyebrow{letter-spacing:0;font-size:15px}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font:500 15px var(--sans);letter-spacing:.01em;color:var(--ink2);margin:0}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--amber);flex:none}
+html[lang=ar] .eyebrow{font-size:15px}
 h1{font:700 clamp(36px,4.2vw,58px)/1.04 var(--serif);letter-spacing:-.02em;margin:18px 0 0}
 h1 small{display:block;font:600 clamp(18px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.005em;color:var(--ink);margin-top:14px}
 html[lang=ar] h1{letter-spacing:0;line-height:1.3}
-h1 em{font-style:normal;background:linear-gradient(90deg,#f6a623,#ff4b3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:italic;font-weight:500;color:var(--ink);background-image:linear-gradient(var(--glow),var(--glow));background-repeat:no-repeat;background-size:100% 38%;background-position:0 86%}
 .dek{color:var(--ink2);font-size:18px;margin:22px 0 0;max-width:500px}.dek b{color:var(--ink)}
 .by{font-size:14px;color:var(--ink3);margin:14px 0 0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cta a{padding:15px 22px;border-radius:999px;text-decoration:none;font-weight:600}
-.cta .p{background:var(--btn);color:#14110a}.cta .s{border:1px solid var(--line);background:var(--glass)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.cta a{position:relative;padding:16px 26px;border-radius:13px;text-decoration:none;font:600 15.5px var(--sans);letter-spacing:.01em;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease,background-color .35s ease}
+.cta a::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.5}
+html[data-theme=dark] .cta a::before{background:linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%)}
+.cta a:hover{transform:translateY(-2px)}
+.cta .p{color:var(--ink);background:linear-gradient(165deg,rgba(255,255,255,.5),var(--glow) 130%),rgba(255,255,255,.34);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(140,106,31,.38);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 30px -16px var(--glow)}
+.cta .p:hover{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 20px 36px -14px var(--glow);border-color:var(--amber)}
+html[data-theme=dark] .cta .p{background:linear-gradient(165deg,rgba(255,255,255,.14),var(--glow) 130%),rgba(255,255,255,.05);border:1px solid rgba(216,180,113,.32);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 30px -16px rgba(0,0,0,.5)}
+html[data-theme=dark] .cta .p:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 20px 36px -14px rgba(0,0,0,.6);border-color:var(--amber)}
+.cta .s{color:var(--ink2);border:1px solid var(--line);background:rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.cta .s:hover{color:var(--ink);border-color:var(--ink3)}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 .osm{position:absolute;inset-inline-end:56px;bottom:120px;z-index:3;font-size:11px;color:var(--ink3);margin:0}.osm a{color:var(--ink3)}
-.hleg{position:absolute;inset-inline-end:56px;bottom:150px;z-index:3;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--ink2);min-width:200px}
+.hleg{position:absolute;inset-inline-end:56px;bottom:150px;z-index:3;background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,0) 60%),var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--ink2);min-width:200px;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 40px -26px rgba(0,0,0,.5)}
 .hleg b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}.hleg div{display:flex;align-items:center;gap:8px;margin:2px 0}.hleg i{width:14px;height:10px;border-radius:2px;flex:none}
 .hleg .grad{height:9px;border-radius:5px;margin:4px 0 2px}.hleg .gl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink3)}
-:root{--acc:#c2410c;--ok:#3f7d4e;--mono:"IBM Plex Mono",ui-monospace,monospace;--rs:#ecebe7}
-html[data-theme=dark]{--acc:#ff6a4d;--ok:#7fb48a;--rs:#1a242c}
+:root{--acc:var(--amber);--ok:#3f7d4e;--mono:"IBM Plex Mono",ui-monospace,monospace;--rs:#eae4d5}
+html[data-theme=dark]{--acc:var(--amber);--ok:#7fb48a;--rs:#1a2029}
 .figs{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:8px}
 .figs div{padding:24px 24px 28px 0}
 .figs div+div{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
 .figs b{display:block;font:500 44px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
 .figs div:first-child b{font-size:72px;color:var(--acc)}
 .figs span{display:block;font-size:14px;color:var(--ink2);margin-top:12px;max-width:260px}
-.figs small{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--ink3);margin-top:8px}
-html[lang=ar] .figs small{font-family:var(--sans)}
+.figs small{display:flex;align-items:center;gap:8px;font:400 13px var(--sans);color:var(--ink3);margin-top:8px}
 section.s{padding-top:96px}
 h2{font:500 32px/1.2 var(--serif);margin:0;letter-spacing:-.01em}html[lang=ar] h2{line-height:1.45;letter-spacing:0}
 .sub{color:var(--ink2);margin:8px 0 0;max-width:640px}
@@ -130,7 +140,7 @@ q("#dek").innerHTML=T("The war that began in April 2023 emptied Khartoum's dairy
   "أفقدت الحربُ التي اندلعت في أبريل 2023 ولايةَ الخرطوم معظمَ قطيعها من الأبقار الحلوب. وتحدد هذه الدراسة، بالاعتماد على أحد عشر معيارًا رُجِّحت بعملية التحليل الهرمي (AHP) وثمانية قيود في مقدمتها خطر الفيضانات، إضافةً إلى فحص هيدرولوجي تفصيلي، الموقعَ الأنسب لإقامة مدينة ألبان بمساحة <b>2,000 هكتار</b>: على أرض آمنة من الغمر، وعلى بُعد <b>3.9 كم</b> من النيل الأبيض، وفي نطاق زمني لا يتجاوز <b>55 دقيقة</b> من المدن الثلاث.");
 q("#by").textContent=T("Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman Eisa Ahmed Elhaj · GIS-MCDA, AHP and Google Earth Engine",
   "محمد أ. الكامل، عبدالقادر حمزة إبراهيم حمزة، إيمان عيسى أحمد الحاج · التحليل المكاني متعدد المعايير، وعملية التحليل الهرمي، ومنصة Google Earth Engine");
-q("#bStory").innerHTML=T("Read the story","ابدأ العرض السردي")+' <span class="arr">→</span>';q("#bStory").href="story/"+L;
+q("#bStory").textContent=T("Read the story","ابدأ العرض السردي");q("#bStory").href="story/"+L;
 q("#bMap").textContent=T("Explore the map","الخريطة التفاعلية");q("#bMap").href="web/"+L;
 q("#hExp").textContent=T("Inside the study","محاور الدراسة");q("#sExp").textContent=T("A guided story, a live map, the open data and the paper. Every number comes from the analysis.","عرض سردي موجَّه، وخريطة تفاعلية، وبيانات مفتوحة المصدر، والورقة البحثية. جميع القيم الواردة مستخرجة من نتائج التحليل.");
 q("#cards").innerHTML=[["story/","The story","العرض السردي","Seventeen steps from the milk crisis and the Nile to the AHP model, the selected core, its khors, its water and its master plan.","سبع عشرة مرحلة تتدرج من أزمة إمدادات الحليب ومنظومة النيل، إلى نموذج التحليل الهرمي، فالنواة المختارة وخيرانها ومواردها المائية ومخططها العام.","Read","اطّلع"],
