@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Siting a Dairy Production City · Story</title>
 <meta name="description" content="How a dairy production city was sited in Khartoum State, Sudan: the milk crisis, the Nile, eleven AHP criteria, eight constraints, the selected core, its khors, its water and its master plan, in seventeen steps.">
-<meta name="theme-color" content="#eceff1">
+<meta name="theme-color" content="#0a0d11">
 <meta name="author" content="Mohamed A. Alkamel, Abdalgader Hmza Ibrahem Hmza, Eiman Eisa Ahmed Elhaj">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,15 +16,15 @@
 <style>
 /* VOICE a guided read: one finding per step, numbers from the paper
    PICTURE Khartoum State: 5.8 km² hexagons coloured on the suitability ramp (red → green), the Nile in blue, the selected core as a vermilion star */
-:root{--bg:#eceff1;--ink:#16212b;--ink2:#53606b;--ink3:#8a95a0;--line:#d3dbe2;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;--amber:#8c6a1f;--glow:rgba(140,106,31,.2);
+:root{--bg:#0a0d11;--card:#141a20;--ink:#f0ece1;--ink2:#aca68f;--ink3:#6e6a5a;--line:#262d33;--blue:#0072B2;--rec:#D55E00;--war:#e0301e;--amber:#d8b471;--glow:rgba(216,180,113,.24);
   --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
 html[lang=ar]{--serif:"Noto Naskh Arabic","Source Serif 4",serif;--sans:"IBM Plex Sans Arabic","Source Sans 3",sans-serif}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 .prog{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));inset-inline:32px 170px;display:flex;gap:4px;z-index:5}
 .prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
-.prog button i{display:block;height:4px;background:#c3ccd4;transition:background .3s}
-.prog button.done i{background:#7d8892}.prog button.on i{background:var(--ink)}
+.prog button i{display:block;height:4px;background:var(--line);transition:background .3s}
+.prog button.done i{background:var(--ink3)}.prog button.on i{background:var(--amber)}
 .prog .gap{width:8px;flex:none}
 .top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:24px;z-index:6;display:flex;gap:18px;align-items:center}
 .top a,.top button{font:700 15px var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;padding:4px 2px;cursor:pointer}
@@ -33,16 +33,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-w
 .text{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));inset-inline-start:32px;width:min(400px,30vw);z-index:3}
 .kick{font:600 14px var(--sans);color:var(--ink2);margin:0 0 8px;display:flex;gap:8px;align-items:center}
 .kick i{width:10px;height:10px;display:inline-block}
-h1{font:700 clamp(28px,2.6vw,38px)/1.14 var(--serif);letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1{font:700 clamp(23px,2.1vw,32px)/1.18 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
 html[lang=ar] h1{letter-spacing:0;line-height:1.4}
-.body{margin:14px 0 0;font-size:17px;line-height:1.62;color:#26323d}
+.body{margin:14px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink2)}
 html[lang=ar] .body{line-height:1.85}
 .body b{font-weight:700;font-variant-numeric:lining-nums tabular-nums}
 .ends{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 16px/1 var(--sans);padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border:1px solid var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease}
+.ends a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px/1 var(--sans);padding:13px 17px;border-radius:12px;background:rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border:1px solid var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease}
 .ends a:hover{transform:translateY(-2px);border-color:var(--ink3)}
-.ends a.p{background:linear-gradient(165deg,rgba(255,255,255,.65),var(--glow) 130%),rgba(255,255,255,.4);border-color:rgba(140,106,31,.4);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 28px -18px var(--glow)}
-.ends a.p:hover{border-color:var(--amber);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 34px -16px var(--glow)}
+.ends a.p{background:linear-gradient(165deg,rgba(255,255,255,.14),var(--glow) 130%),rgba(255,255,255,.04);border-color:rgba(216,180,113,.35);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 14px 28px -18px rgba(0,0,0,.5)}
+.ends a.p:hover{border-color:var(--amber);box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 20px 34px -16px rgba(0,0,0,.6)}
 .key{position:fixed;z-index:3;inset-inline-end:56px;top:150px;width:250px}
 .key .row{display:flex;gap:12px;margin:0 0 6px;opacity:0;transform:translateY(6px);animation:in .45s forwards}
 .key .sw{width:12px;flex:none;align-self:stretch;min-height:34px}
@@ -53,8 +53,8 @@ html[lang=ar] .body{line-height:1.85}
 .nav{position:fixed;inset-inline-start:32px;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:5}
 .nav button{height:46px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font:600 17px var(--sans);display:inline-flex;align-items:center;gap:12px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s ease}
 .nav button:hover{transform:translateY(-2px)}
-#prev{width:46px;justify-content:center;background:rgba(255,255,255,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}#prev:disabled{opacity:.5;cursor:default;transform:none}
-#next{background:linear-gradient(165deg,rgba(255,255,255,.65),var(--glow) 130%),rgba(255,255,255,.4);border-color:rgba(140,106,31,.4);color:var(--ink);padding:0 20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 28px -18px var(--glow)}
+#prev{width:46px;justify-content:center;background:rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink)}#prev:disabled{opacity:.5;cursor:default;transform:none}
+#next{background:linear-gradient(165deg,rgba(255,255,255,.14),var(--glow) 130%),rgba(255,255,255,.04);border-color:rgba(216,180,113,.35);color:var(--ink);padding:0 20px;box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 14px 28px -18px rgba(0,0,0,.5)}
 #next:hover{border-color:var(--amber)}
 html[lang=ar] .arr{display:inline-block;transform:scaleX(-1)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -65,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 svg text{font-family:var(--sans)}
 .veil{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 27%,transparent 36%,transparent 77%,color-mix(in srgb,var(--bg) 85%,transparent) 84%)}
 html[dir=rtl] .veil{transform:scaleX(-1)}
-.tip{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);padding:8px 10px;font-size:14px;line-height:1.35;z-index:8;opacity:0;max-width:260px;box-shadow:0 4px 18px rgba(22,33,43,.12)}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);padding:8px 10px;font-size:13.5px;line-height:1.35;z-index:8;opacity:0;max-width:260px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .tip b{display:block;font-size:15px}
 @media (max-width:820px){
   body{overflow:auto}
