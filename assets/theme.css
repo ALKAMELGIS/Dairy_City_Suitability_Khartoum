@@ -43,3 +43,10 @@ html[data-theme=dark] svg path[fill="#fff"][fill-opacity]{fill:#0b1116}
 html[data-theme=dark] svg path[fill="#e7eaed"],html[data-theme=dark] svg path[fill="#eef0f2"]{fill:#16212a}
 html[data-theme=dark] .load{background:var(--bg)}
 html[data-theme=dark] .kick,html[data-theme=dark] .sub,html[data-theme=dark] .lab{color:var(--ink2)}
+
+/* Luxury dark backdrop, shared by every page: a soft brass-lit vignette instead of flat black */
+html[data-theme=dark] body{background:
+  radial-gradient(1100px 620px at 88% -6%,rgba(216,180,113,.11),transparent 58%),
+  radial-gradient(900px 560px at -8% 10%,rgba(255,255,255,.035),transparent 55%),
+  radial-gradient(1300px 820px at 50% 108%,rgba(216,180,113,.05),transparent 62%),
+  var(--bg)}

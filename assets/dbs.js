@@ -20,7 +20,7 @@ function glow(svg,id){const f=svg.append("defs").append("filter").attr("id",id).
 const TILE_={light:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",dark:"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"};
 const theme=()=>document.documentElement.dataset.theme==="light"?"light":"dark";
 (function(){let t=null;try{t=localStorage.getItem("db_theme")}catch(e){}document.documentElement.dataset.theme=t==="light"?"light":"dark";
-  const src=document.currentScript&&document.currentScript.src;if(src){const l=document.createElement("link");l.rel="stylesheet";l.href=src.replace(/dbs\.js.*$/,"theme.css?v=3");document.head.appendChild(l)}})();
+  const src=document.currentScript&&document.currentScript.src;if(src){const l=document.createElement("link");l.rel="stylesheet";l.href=src.replace(/dbs\.js.*$/,"theme.css?v=4");document.head.appendChild(l)}})();
 const ICON={dark:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a8.5 8.5 0 1 0 11.3 11.3z"/></svg>',
   light:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>'};
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("db_theme",t)}catch(e){}
